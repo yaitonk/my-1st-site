@@ -1,1 +1,331 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Bean Inventory & Forecast</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
+      --urgent-bg: #fee2e2; --urgent-text: #991b1b;
+      --normal-bg: #fef3c7; --normal-text: #92400e;
+      --later-bg: #e0f2fe; --later-text: #075985;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; line-height: 1.5; }
+    .container { max-width: 920px; margin: 0 auto; }
+    
+    /* Header */
+    .header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+    h1 { margin: 0; font-size: 1.4rem; font-weight: 700; letter-spacing: -0.01em; }
+    .last-sync { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
+    /* Blend Ratio Summary Box */
+    .blend-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; margin-bottom: 18px; }
+    .blend-title { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.04em; }
+    .blend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; font-size: 0.88rem; }
+    .blend-item strong { color: var(--text); }
+    .blend-item span { color: var(--muted); }
+
+    /* Controls */
+    .controls { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .search-box { flex: 1; min-width: 220px; padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem; background: var(--card); }
+    .btn { padding: 8px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; color: var(--text); cursor: pointer; font-weight: 500; }
+    .btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+    /* Bean Cards */
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .bean-name { font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 0; }
+    .bean-meta { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+    .badge.urgent { background: var(--urgent-bg); color: var(--urgent-text); }
+    .badge.normal { background: var(--normal-bg); color: var(--normal-text); }
+    .badge.later { background: var(--later-bg); color: var(--later-text); }
+
+    /* Key Metrics Row */
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; background: #f8fafc; padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; }
+    .metric-label { font-size: 0.75rem; color: var(--muted); }
+    .metric-val { font-size: 0.98rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+    /* Details List */
+    .details { font-size: 0.9rem; display: grid; gap: 6px; }
+    .detail-row { display: flex; gap: 8px; }
+    .detail-key { color: var(--muted); min-width: 105px; font-weight: 500; }
+    .detail-val { color: var(--text); flex: 1; }
+    .big-lot { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 0.88rem; }
+    .big-lot-header { font-weight: 600; color: var(--text); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>🌱 GB Forecast & Inventory Update</h1>
+    <span class="last-sync" id="lastSyncText"></span>
+  </div>
+
+  <!-- สัดส่วน Blend ด้านบน -->
+  <div class="blend-box" id="blendContainer"></div>
+
+  <!-- ช่องค้นหาและตัวกรอง -->
+  <div class="controls">
+    <input type="text" id="searchInput" class="search-box" placeholder="ค้นหาชื่อสารกาแฟ, เบลนด์, ซัพพลายเออร์..." onkeyup="render()">
+    <button class="btn active" onclick="setFilter('all', this)">ทั้งหมด</button>
+    <button class="btn" onclick="setFilter('เร่งด่วน', this)">🔴 เร่งด่วน</button>
+    <button class="btn" onclick="setFilter('ยังไม่รีบมาก', this)">🟡 ยังไม่รีบมาก</button>
+    <button class="btn" id="sortBtn" onclick="toggleSort()">เวลา: ล่าสุดก่อน ↓</button>
+  </div>
+
+  <!-- รายการเมล็ดกาแฟ -->
+  <div id="cardsContainer"></div>
+</div>
+
+<script>
+  // =========================================================================
+  // ✏️ ก๊อปปี้ข้อความจาก Logseq มาวางทับในนี้ได้เลย (ไม่ต้องลบ [[ ]] หรือ == ==)
+  // แนะนำให้เพิ่มบรรทัด "updated: YYYY-MM-DD HH:MM" ใต้ชื่อเมล็ดกาแฟเพื่อเรียงตามเวลาจริง
+  // =========================================================================
+  const logseqRawData = `
+- [[gb forecast 2027/casa]]
+  - [[supreme]] thai 60% / ethi 30% / brazil 10%
+  - [[bon bon]] thai 30% / lao 70%
+  - [[amber]] thai 25% / lao 25% / vietnam 50%
+  - [[brownie]] [[moo moo]] brazil 30% / lao 70%
+
+- [[thai/ห้วยชมพู/washed/BBB]]
+  - updated: 2026-12-09 11:20
+  - roasting plan
+    - main: [[supreme/thai]]
+    - sub-blend: [[bon bon]] , [[amber]]
+  - stock ==เร่งด่วน==
+    - current-stock: 1,000 kg
+    - run-out-date: [[31-01-2027]]
+    - order-plan: สั่งเพิ่มอีก ==1,000== kg จาก [[BBB]] เจ้าเดิม
+    - coverage: [[01-02-2027]] - [[31-03-2027]]
+    - budget: ==290,000== บาท (290 บาท/kg)
+    - remark: bridge order to prevent stockout while awaiting the bulk shipment. (สั่งซื้อเชื่อมช่วงเพื่อป้องกันของขาด ระหว่างรอล็อตใหญ่)
+  - big lot 2027 ==สั่งทีหลังได้==
+    - annual-req.: 5,500 kg ( 1 เมษายน 2027 - 31 มีนาคม 2028)
+    - budget: 1,650,000 บาท (300 บาท/kg)
+    - order-plan: อาจจะซอยสั่ง สองรอบได้
+    - remark: in progress กำลังดำเนินการวางแผนการจัดซื้ออยู่ ยังไม่แล้วเสร็จ (รอคอนเฟิร์มจำนวนกับซัพ 2 เจ้า)
+    - po-deadline: [[01-03-2027]]
+
+- [[brazil/santos/natural/BBB]]
+  - updated: 2026-12-09 10:45
+  - roasting plan
+    - main: [[brownie]] , [[moo moo]]
+    - sub-blend: [[supreme]]
+  - stock ==เร่งด่วน==
+    - current-stock: 30 kg
+    - run-out-date: [[11-12-2026]]
+    - order-plan: สั่งเพิ่มอีก ==600== kg จาก [[BBB]] เจ้าเดิม
+    - coverage: [[12-06-2027]] - [[15-03-2027]]
+    - budget: ==228,000== บาท (380 บาท/kg)
+    - remark: bridge order to prevent stockout while awaiting the bulk shipment. (สั่งซื้อเชื่อมช่วงเพื่อป้องกันของขาด ระหว่างรอล็อตใหญ่)
+  - big lot 2027 ==ยังไม่รีบมาก==
+    - annual-req.: 2,400 kg ( 1 เมษายน 2027 - 31 มีนาคม 2028)
+    - budget: 960,000 บาท (400 บาท/kg)
+    - remark: in progress กำลังดำเนินการวางแผนการจัดซื้ออยู่ ยังไม่แล้วเสร็จ (ซัพไม่มีของตอนนี้)
+    - po-deadline: [[15-02-2027]]
+
+- [[ethiopia/chelba g1/washed/srima-happy]]
+  - updated: 2026-12-08 17:30
+  - roasting plan
+    - main: [[supreme/ethi]]
+    - option: [[SOE]] [[berry blossom]]
+  - stock ==ยังไม่รีบมาก==
+    - current-stock: 1,020 kg
+    - run-out-date: [[31-05-2027]]
+    - order-plan: สั่งเพิ่มอีก ==600== kg จาก [[srima-happy]] เจ้าเดิม
+    - coverage: [[01-06-2027]] - [[15-09-2027]]
+    - budget: ==360,000== บาท (600 บาท/kg)
+    - remark: pre-buying to secure stock against tight supply and next year's uncertainty. (สั่งซื้อล่วงหน้าเพื่อล็อกของไว้ รองรับสถานการณ์ซัพพลายตึงตัวและความไม่แน่นอนในปีหน้า)
+  `;
+
+  let currentFilter = "all";
+  let isNewestFirst = true;
+
+  // ล้างสัญลักษณ์ Logseq ([[ ]], == ==)
+  function cleanText(str) {
+    return str.replace(/\[\[|\]\]|==/g, "").trim();
+  }
+
+  // แปลงข้อมูล Logseq เป็น Object
+  function parseLogseq(raw) {
+    const blocks = raw.trim().split(/\n(?=- \[\[)/);
+    const blends = [];
+    const beans = [];
+
+    blocks.forEach(block => {
+      const lines = block.split("\n").map(l => l.trim()).filter(Boolean);
+      if (!lines.length) return;
+
+      const title = cleanText(lines[0].replace(/^- /, ""));
+      if (title.includes("gb forecast")) {
+        lines.slice(1).forEach(l => blends.push(cleanText(l.replace(/^- /, ""))));
+        return;
+      }
+
+      const item = {
+        name: title, updated: "", status: "", main: "", sub: "",
+        stock: "-", runOut: "-", orderPlan: "-", coverage: "-", budget: "-", remark: "-",
+        bigLotStatus: "", bigLotReq: "", bigLotBudget: "", bigLotPlan: "", bigLotRemark: "", bigLotDeadline: ""
+      };
+
+      let section = "root";
+      lines.slice(1).forEach(rawLine => {
+        const line = cleanText(rawLine.replace(/^- /, ""));
+        if (line.startsWith("updated:")) item.updated = line.replace("updated:", "").trim();
+        else if (line.startsWith("roasting plan")) section = "roast";
+        else if (line.startsWith("stock")) {
+          section = "stock";
+          item.status = line.replace("stock", "").trim();
+        } else if (line.startsWith("big lot")) {
+          section = "biglot";
+          item.bigLotStatus = line.replace(/big lot \d+/, "").trim();
+        } else if (section === "roast") {
+          if (line.startsWith("main:")) item.main = line.replace("main:", "").trim();
+          if (line.startsWith("sub-blend:") || line.startsWith("option:")) item.sub = line.replace(/sub-blend:|option:/, "").trim();
+        } else if (section === "stock") {
+          if (line.startsWith("current-stock:")) item.stock = line.replace("current-stock:", "").trim();
+          if (line.startsWith("run-out-date:")) item.runOut = line.replace("run-out-date:", "").trim();
+          if (line.startsWith("order-plan:")) item.orderPlan = line.replace("order-plan:", "").trim();
+          if (line.startsWith("coverage:")) item.coverage = line.replace("coverage:", "").trim();
+          if (line.startsWith("budget:")) item.budget = line.replace("budget:", "").trim();
+          if (line.startsWith("remark:")) item.remark = line.replace("remark:", "").trim();
+        } else if (section === "biglot") {
+          if (line.startsWith("annual-req.:") || line.startsWith("annaul-req.:")) item.bigLotReq = line.replace(/ann(au|ua)l-req\.:/, "").trim();
+          if (line.startsWith("budget:")) item.bigLotBudget = line.replace("budget:", "").trim();
+          if (line.startsWith("order-plan:")) item.bigLotPlan = line.replace("order-plan:", "").trim();
+          if (line.startsWith("remark:")) item.bigLotRemark = line.replace("remark:", "").trim();
+          if (line.startsWith("po-deadline:")) item.bigLotDeadline = line.replace("po-deadline:", "").trim();
+        }
+      });
+      beans.push(item);
+    });
+    return { blends, beans };
+  }
+
+  const parsedData = parseLogseq(logseqRawData);
+
+  function getBadgeClass(status) {
+    if (status.includes("เร่งด่วน")) return "urgent";
+    if (status.includes("ยังไม่รีบ")) return "normal";
+    return "later";
+  }
+
+  function formatThaiDate(dateStr) {
+    if (!dateStr) return "-";
+    const d = new Date(dateStr.replace(" ", "T"));
+    if (isNaN(d)) return dateStr;
+    return d.toLocaleDateString("th-TH", { day: "numeric", month: "short" }) + " " +
+           d.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" }) + " น.";
+  }
+
+  function setFilter(status, btn) {
+    currentFilter = status;
+    document.querySelectorAll(".controls .btn").forEach(b => {
+      if (b.id !== "sortBtn") b.classList.remove("active");
+    });
+    btn.classList.add("active");
+    render();
+  }
+
+  function toggleSort() {
+    isNewestFirst = !isNewestFirst;
+    document.getElementById("sortBtn").textContent = isNewestFirst ? "เวลา: ล่าสุดก่อน ↓" : "เวลา: เก่าสุดก่อน ↑";
+    render();
+  }
+
+  function render() {
+    // Render Blends
+    document.getElementById("blendContainer").innerHTML = `
+      <div class="blend-title">Blend Formula Ratio (2027 Forecast)</div>
+      <div class="blend-grid">
+        ${parsedData.blends.map(b => {
+          const parts = b.split(" ");
+          return `<div class="blend-item"><strong>${parts[0]}</strong> <span>${parts.slice(1).join(" ")}</span></div>`;
+        }).join("")}
+      </div>
+    `;
+
+    // Filter & Sort Beans
+    const q = document.getElementById("searchInput").value.toLowerCase();
+    const filtered = parsedData.beans
+      .filter(b => currentFilter === "all" || b.status.includes(currentFilter))
+      .filter(b => JSON.stringify(b).toLowerCase().includes(q))
+      .sort((a, b) => {
+        const tA = new Date(a.updated.replace(" ", "T")).getTime() || 0;
+        const tB = new Date(b.updated.replace(" ", "T")).getTime() || 0;
+        return isNewestFirst ? tB - tA : tA - tB;
+      });
+
+    // Latest Timestamp
+    const latestBean = [...parsedData.beans].sort((a, b) => 
+      (new Date(b.updated.replace(" ", "T")).getTime() || 0) - (new Date(a.updated.replace(" ", "T")).getTime() || 0)
+    )[0];
+    if (latestBean && latestBean.updated) {
+      document.getElementById("lastSyncText").textContent = "อัปเดตล่าสุด: " + formatThaiDate(latestBean.updated);
+    }
+
+    // Render Cards
+    document.getElementById("cardsContainer").innerHTML = filtered.map(b => `
+      <div class="card">
+        <div class="card-top">
+          <div>
+            <h2 class="bean-name">${b.name}</h2>
+            <div class="bean-meta">
+              Main: <strong>${b.main}</strong> ${b.sub ? `• Sub/Option: ${b.sub}` : ""} 
+              ${b.updated ? `• อัปเดต ${formatThaiDate(b.updated)}` : ""}
+            </div>
+          </div>
+          <span class="badge ${getBadgeClass(b.status)}">${b.status || "ปกติ"}</span>
+        </div>
+
+        <div class="metrics">
+          <div>
+            <div class="metric-label">Current Stock</div>
+            <div class="metric-val">${b.stock}</div>
+          </div>
+          <div>
+            <div class="metric-label">Run-out Date</div>
+            <div class="metric-val">${b.runOut}</div>
+          </div>
+          <div>
+            <div class="metric-label">Order Plan</div>
+            <div class="metric-val">${b.orderPlan}</div>
+          </div>
+          <div>
+            <div class="metric-label">Budget</div>
+            <div class="metric-val">${b.budget}</div>
+          </div>
+        </div>
+
+        <div class="details">
+          <div class="detail-row"><span class="detail-key">Coverage:</span><span class="detail-val">${b.coverage}</span></div>
+          <div class="detail-row"><span class="detail-key">Remark:</span><span class="detail-val">${b.remark}</span></div>
+        </div>
+
+        ${b.bigLotReq ? `
+          <div class="big-lot">
+            <div class="big-lot-header">
+              <span>📦 Big Lot 2027</span>
+              <span class="badge ${getBadgeClass(b.bigLotStatus)}" style="font-size: 0.72rem; padding: 2px 8px;">${b.bigLotStatus}</span>
+            </div>
+            <div class="details">
+              <div class="detail-row"><span class="detail-key">Annual Req.:</span><span class="detail-val">${b.bigLotReq} (Budget: ${b.bigLotBudget})</span></div>
+              ${b.bigLotPlan ? `<div class="detail-row"><span class="detail-key">Order Plan:</span><span class="detail-val">${b.bigLotPlan}</span></div>` : ""}
+              <div class="detail-row"><span class="detail-key">PO Deadline:</span><span class="detail-val"><strong>${b.bigLotDeadline}</strong></span></div>
+              <div class="detail-row"><span class="detail-key">Remark:</span><span class="detail-val">${b.bigLotRemark}</span></div>
+            </div>
+          </div>
+        ` : ""}
+      </div>
+    `).join("");
+  }
+
+  render();
+</script>
+</body>
+</html>
