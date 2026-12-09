@@ -470,7 +470,9 @@
     .detail-key { color: var(--text-muted); min-width: 92px; font-weight: 500; flex-shrink: 0; }
     .detail-val { color: var(--text-main); flex: 1; }
 
-    /* Progress Stepper (วางใต้ Remark ก่อน Big Lot) */
+    /* =========================================
+       Progress Stepper (วางใต้ Remark ก่อน Big Lot + แสดงวันที่ด้านใต้)
+       ========================================= */
     .step-tracker {
       margin-top: 14px;
       padding-top: 12px;
@@ -492,8 +494,8 @@
       gap: 6px;
     }
     .step-pill {
-      padding: 6px 8px;
-      border-radius: 6px;
+      padding: 7px 8px;
+      border-radius: 7px;
       font-size: 0.75rem;
       font-weight: 600;
       text-align: center;
@@ -501,10 +503,24 @@
       color: var(--step-idle-text);
       border: 1px solid var(--step-idle-border);
       display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: all 0.2s;
+    }
+    .step-pill-title {
+      display: flex;
       align-items: center;
       justify-content: center;
       gap: 4px;
-      transition: all 0.2s;
+      line-height: 1.3;
+    }
+    .step-pill-date {
+      font-size: 0.68rem;
+      font-weight: 500;
+      opacity: 0.85;
+      font-variant-numeric: tabular-nums;
     }
     .step-pill.done {
       background: var(--step-done-bg);
@@ -516,6 +532,9 @@
       color: #ffffff;
       border-color: #059669;
       box-shadow: 0 1px 3px rgba(16, 185, 129, 0.25);
+    }
+    .step-pill.current .step-pill-date {
+      opacity: 0.95;
     }
 
     /* กล่อง Big Lot 2027 */
@@ -619,14 +638,14 @@
 <script>
   // =========================================================================
   // ✏️ ก๊อปปี้ข้อความจาก Logseq มาวางทับในนี้ได้เลย
-  // step:: 0 (รอดำเนินการ), step:: 1 (PR อนุมัติแล้ว), step:: 2 (PO อนุมัติแล้ว), step:: 3 (รับเข้า stock แล้ว)
+  // เพิ่มวันที่ในแต่ละขั้นได้ด้วย pr-date:: / po-date:: / stock-date::
   // =========================================================================
   const logseqRawData = `
 - [[gb forecast 2027/casa]]
   - [[supreme]] / thai 60% / ethi 30% / brazil 10%
   - [[bon bon]] / thai 30% / lao 70%
   - [[amber]] / thai 25% / lao 25% / vietnam 50%
-  - [[brownie]] & [[moo moo]] / brazil 30% / lao 70%
+  - [[brownie]] [[moo moo]] / brazil 30% / lao 70%
 
 - [[myanmar/catuai/ยาซิน]]
 	-
@@ -644,6 +663,9 @@
 		  budget:: xx
 		  remark:: ยังไม่มี นโยบายใช้เมล็ดนี้ในปีหน้า
 		  step:: 0
+		  pr-date::
+		  po-date::
+		  stock-date::
 	- big lot 2027
 		-
 		  annaul-req.::
@@ -652,7 +674,7 @@
 		  po-deadline::
 
 - [[thai/ห้วยชมพู/washed/BBB]]
-  - updated:: [[02-12-2026]] 10:00
+  - updated:: [[09-12-2026]] 11:20
   - roasting plan
     - main:: [[supreme/thai]]
     - sub-blend:: [[bon bon]] , [[amber]]
@@ -664,6 +686,9 @@
     - budget:: ==290,000== บาท (290 บาท/kg)
     - remark:: bridge order to prevent stockout while awaiting the bulk shipment. (สั่งซื้อเชื่อมช่วงเพื่อป้องกันของขาด ระหว่างรอล็อตใหญ่)
     - step:: 3
+    - pr-date:: [[02-12-2026]]
+    - po-date:: [[04-12-2026]]
+    - stock-date:: [[09-12-2026]]
   - big lot 2027 ==สั่งทีหลังได้==
     - annual-req.:: 5,500 kg ( 1 เมษายน 2027 - 31 มีนาคม 2028)
     - budget:: 1,650,000 บาท (300 บาท/kg)
@@ -672,7 +697,7 @@
     - po-deadline:: [[01-03-2027]]
 
 - [[brazil/santos/natural/BBB]]
-  - updated:: [[02-12-2026]] 10:00
+  - updated:: [[09-12-2026]] 10:45
   - roasting plan
     - main:: [[brownie]] , [[moo moo]]
     - sub-blend:: [[supreme]]
@@ -684,6 +709,9 @@
     - budget:: ==228,000== บาท (380 บาท/kg)
     - remark:: bridge order to prevent stockout while awaiting the bulk shipment. (สั่งซื้อเชื่อมช่วงเพื่อป้องกันของขาด ระหว่างรอล็อตใหญ่)
     - step:: 3
+    - pr-date:: [[01-12-2026]]
+    - po-date:: [[03-12-2026]]
+    - stock-date:: [[09-12-2026]]
   - big lot 2027 ==ยังไม่รีบมาก==
     - annual-req.:: 2,400 kg ( 1 เมษายน 2027 - 31 มีนาคม 2028)
     - budget:: 960,000 บาท (400 บาท/kg)
@@ -691,7 +719,7 @@
     - po-deadline:: [[15-02-2027]]
 
 - [[ethiopia/chelba g1/washed/srima-happy]]
-  - updated:: [[02-12-2026]] 10:00
+  - updated:: [[08-12-2026]] 17:30
   - roasting plan
     - main:: [[supreme/ethi]]
     - option:: [[SOE]] [[berry blossom]]
@@ -703,6 +731,9 @@
     - budget:: ==360,000== บาท (600 บาท/kg)
     - remark:: pre-buying to secure stock against tight supply and next year's uncertainty. (สั่งซื้อล่วงหน้าเพื่อล็อกของไว้ รองรับสถานการณ์ซัพพลายตึงตัวและความไม่แน่นอนในปีหน้า)
     - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
   `;
 
   let currentFilter = "all";
@@ -761,6 +792,13 @@
     return isNaN(d) ? null : d;
   }
 
+  function formatShortDate(dateStr) {
+    if (!dateStr || dateStr === "-") return "-";
+    const d = parseDateObj(dateStr);
+    if (!d) return dateStr;
+    return d.toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "2-digit" });
+  }
+
   function parseStepLevel(val) {
     if (!val || val === "-") return 0;
     const v = val.toLowerCase();
@@ -791,7 +829,8 @@
 
       const item = {
         name: title, updated: "", status: "", main: "", sub: "",
-        stock: "-", runOut: "-", orderPlan: "-", coverage: "-", budget: "-", remark: "-", step: "0",
+        stock: "-", runOut: "-", orderPlan: "-", coverage: "-", budget: "-", remark: "-",
+        step: "0", prDate: "-", poDate: "-", stockDate: "-",
         bigLotStatus: "", bigLotReq: "", bigLotBudget: "", bigLotPlan: "", bigLotRemark: "", bigLotDeadline: ""
       };
 
@@ -819,6 +858,9 @@
           if (/^budget::?/i.test(line)) item.budget = getVal(/^budget::?/i);
           if (/^remark::?/i.test(line)) item.remark = getVal(/^remark::?/i);
           if (/^step::?/i.test(line)) item.step = getVal(/^step::?/i);
+          if (/^pr-date::?/i.test(line)) item.prDate = getVal(/^pr-date::?/i);
+          if (/^po-date::?/i.test(line)) item.poDate = getVal(/^po-date::?/i);
+          if (/^(stock-date|in-date|received-date)::?:?/i.test(line)) item.stockDate = getVal(/^(stock-date|in-date|received-date)::?:?/i);
         } else if (section === "biglot") {
           if (/^ann(au|ua)l-req\.?::?/i.test(line)) item.bigLotReq = getVal(/^ann(au|ua)l-req\.?::?/i);
           if (/^budget::?/i.test(line)) item.bigLotBudget = getVal(/^budget::?/i);
@@ -862,12 +904,13 @@
     render();
   }
 
-  function renderStepBar(stepVal) {
-    const level = parseStepLevel(stepVal);
+  // สร้าง HTML แถบ Progress 3 ขั้นตอน + วันที่ด้านใต้ทุกช่อง
+  function renderStepBar(bean) {
+    const level = parseStepLevel(bean.step);
     const steps = [
-      { num: 1, label: "PR อนุมัติแล้ว" },
-      { num: 2, label: "PO อนุมัติแล้ว" },
-      { num: 3, label: "รับเข้า Stock แล้ว" }
+      { num: 1, label: "PR อนุมัติแล้ว", date: formatShortDate(bean.prDate) },
+      { num: 2, label: "PO อนุมัติแล้ว", date: formatShortDate(bean.poDate) },
+      { num: 3, label: "รับเข้า Stock แล้ว", date: formatShortDate(bean.stockDate) }
     ];
     const statusLabel = level === 0 ? "รอดำเนินการ" : `ขั้นตอนที่ ${level}/3`;
 
@@ -883,7 +926,12 @@
             let icon = "○";
             if (level > s.num) { cls = "done"; icon = "✓"; }
             else if (level === s.num) { cls = "current"; icon = "✓"; }
-            return `<div class="step-pill ${cls}">${icon} ${s.label}</div>`;
+            return `
+              <div class="step-pill ${cls}">
+                <div class="step-pill-title">${icon} ${s.label}</div>
+                <div class="step-pill-date">วันที่: ${s.date}</div>
+              </div>
+            `;
           }).join("")}
         </div>
       </div>
@@ -921,17 +969,16 @@
       </div>
     `;
 
+    // Blend Cards (ตัดตรง / ตัวแรก + ตัวพิมพ์เล็กทั้งหมดบรรทัดล่าง)
     document.getElementById("blendGrid").innerHTML = parsedData.blends.map(b => {
       const slashIdx = b.indexOf("/");
       let title = b;
       let ratio = "";
 
       if (slashIdx !== -1) {
-        // ตัดตรงเครื่องหมาย / ตัวแรก (เช่น "supreme / thai 60%..." -> บน: "supreme", ล่าง: "thai 60%...")
         title = b.slice(0, slashIdx).trim();
         ratio = b.slice(slashIdx + 1).trim().toLowerCase();
       } else {
-        // กรณีไม่มี / คั่นหลังชื่อเบลนด์
         const match = b.match(/^(.*?)\s+([a-zA-Zก-๙]+\s+\d+%.*)$/);
         title = match ? match[1].trim() : b;
         ratio = match ? match[2].trim().toLowerCase() : "";
@@ -1001,8 +1048,8 @@
             <div class="detail-row"><span class="detail-key">Remark:</span><span class="detail-val">${b.remark}</span></div>
           </div>
 
-          <!-- แถบ Progress 3 ขั้นตอน (วางใต้ Remark ก่อน Big Lot) -->
-          ${renderStepBar(b.step)}
+          <!-- แถบ Progress 3 ขั้นตอน + วันที่ด้านใต้ทุกช่อง -->
+          ${renderStepBar(b)}
 
           ${b.bigLotReq && b.bigLotReq !== "-" ? `
             <div class="big-lot-box">
