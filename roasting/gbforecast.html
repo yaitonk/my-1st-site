@@ -15,7 +15,7 @@
       --accent: #f97316;
       --accent-light: #fb923c;
       --accent-pill-bg: rgba(249, 115, 22, 0.15);
-      --body-bg: #f8fafc;
+      --body-bg: #f1f5f9;
       --card-bg: #ffffff;
       --text-main: #0f172a;
       --text-muted: #64748b;
@@ -119,6 +119,10 @@
       border-radius: 12px;
       padding: 18px 20px;
     }
+    .kpi-card.kpi-urgent {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: linear-gradient(145deg, #271b24 0%, #1e293b 100%);
+    }
     .kpi-top {
       display: flex;
       justify-content: space-between;
@@ -137,6 +141,7 @@
       font-variant-numeric: tabular-nums;
       margin-bottom: 6px;
     }
+    .kpi-urgent .kpi-val { color: #fca5a5; }
     .kpi-sub {
       font-size: 0.8rem;
       color: #94a3b8;
@@ -176,7 +181,7 @@
       margin: 0;
     }
 
-    /* Blend Ratio Cards */
+    /* Blend Ratio Cards with subtle left color accent */
     .blend-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -186,15 +191,20 @@
     .blend-card {
       background: var(--card-bg);
       border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: 16px 18px;
+      border-left-width: 4px;
+      border-radius: 10px;
+      padding: 14px 18px;
       box-shadow: 0 1px 2px rgba(0,0,0,0.03);
     }
+    .blend-card:nth-child(1) { border-left-color: #ea580c; }
+    .blend-card:nth-child(2) { border-left-color: #0284c7; }
+    .blend-card:nth-child(3) { border-left-color: #d97706; }
+    .blend-card:nth-child(4) { border-left-color: #7c3aed; }
     .blend-name {
       font-weight: 700;
       font-size: 1rem;
       color: var(--text-main);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       text-transform: capitalize;
     }
     .blend-ratio {
@@ -206,7 +216,7 @@
     .controls {
       display: flex;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
       flex-wrap: wrap;
     }
     .search-box {
@@ -229,8 +239,9 @@
       cursor: pointer;
       font-weight: 500;
       font-family: inherit;
+      transition: all 0.15s;
     }
-    .btn:hover { background: #f1f5f9; }
+    .btn:hover { background: #e2e8f0; }
     .btn.active {
       background: var(--hero-bg);
       color: #fff;
@@ -238,25 +249,70 @@
     }
 
     /* =========================================
-       2-Column Grid สำหรับรายการเมล็ดกาแฟ (เรียงเป็นคู่)
+       2-Column Grid สำหรับรายการเมล็ดกาแฟ
        ========================================= */
     .beans-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      gap: 20px;
       align-items: stretch;
     }
 
-    /* Inventory Cards */
+    /* Inventory Cards + Status Color System */
     .bean-card {
       background: var(--card-bg);
       border: 1px solid var(--border-light);
+      border-top-width: 4px;
       border-radius: 12px;
       padding: 20px 22px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
       display: flex;
       flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
+    .bean-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.07);
+    }
+
+    /* 1. สถานะ: เร่งด่วน (Urgent - Red/Coral Highlight) */
+    .bean-card.card-urgent {
+      border-top-color: #ef4444;
+      border-color: #fecaca;
+      background: linear-gradient(180deg, #fffafa 0%, #ffffff 35%);
+    }
+    .bean-card.card-urgent .sub-metrics {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+    .bean-card.card-urgent .highlight-metric {
+      color: #b91c1c;
+    }
+
+    /* 2. สถานะ: ยังไม่รีบมาก (Normal - Warm Amber) */
+    .bean-card.card-normal {
+      border-top-color: #f59e0b;
+    }
+    .bean-card.card-normal .sub-metrics {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+    .bean-card.card-normal .highlight-metric {
+      color: #b45309;
+    }
+
+    /* 3. สถานะ: รอพิจารณา / สั่งทีหลังได้ (Later/Hold - Cool Slate/Sky) */
+    .bean-card.card-later {
+      border-top-color: #0ea5e9;
+    }
+    .bean-card.card-later .sub-metrics {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+    }
+    .bean-card.card-later .highlight-metric {
+      color: #0369a1;
+    }
+
     .bean-top {
       display: flex;
       justify-content: space-between;
@@ -267,7 +323,7 @@
       border-bottom: 1px solid var(--border-light);
     }
     .bean-title {
-      font-size: 1.08rem;
+      font-size: 1.1rem;
       font-weight: 700;
       margin: 0;
       color: var(--text-main);
@@ -280,18 +336,18 @@
       line-height: 1.45;
     }
     .badge {
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .badge.urgent { background: #fee2e2; color: #991b1b; }
-    .badge.normal { background: #fef3c7; color: #92400e; }
-    .badge.later { background: #e0f2fe; color: #075985; }
+    .badge.urgent { background: #ef4444; color: #ffffff; box-shadow: 0 1px 3px rgba(239, 68, 68, 0.3); }
+    .badge.normal { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .badge.later { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
 
-    /* Sub-metrics inside card (จัดเป็น 2x2 ให้พอดีกับการ์ดคู่) */
+    /* Sub-metrics inside card (2x2) */
     .sub-metrics {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -302,8 +358,8 @@
       border-radius: 8px;
       margin-bottom: 14px;
     }
-    .sm-label { font-size: 0.72rem; color: var(--text-muted); }
-    .sm-val { font-size: 0.92rem; font-weight: 700; color: var(--text-main); font-variant-numeric: tabular-nums; margin-top: 1px; }
+    .sm-label { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; }
+    .sm-val { font-size: 0.94rem; font-weight: 700; color: var(--text-main); font-variant-numeric: tabular-nums; margin-top: 1px; }
 
     .detail-list { display: grid; gap: 6px; font-size: 0.86rem; }
     .detail-row { display: flex; gap: 8px; }
@@ -317,7 +373,10 @@
       font-size: 0.84rem;
     }
     .big-lot-box-inner {
-      margin-top: 12px;
+      margin-top: 8px;
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 8px;
     }
     .big-lot-title {
       font-weight: 700;
@@ -576,7 +635,7 @@
 
   const parsedData = parseLogseq(logseqRawData);
 
-  function getBadgeClass(status) {
+  function getStatusType(status) {
     if (status.includes("เร่งด่วน")) return "urgent";
     if (status.includes("ยังไม่รีบ")) return "normal";
     return "later";
@@ -613,7 +672,7 @@
     const lowestBean = [...beans].sort((a, b) => extractNumber(a.stock) - extractNumber(b.stock))[0];
 
     document.getElementById("kpiGrid").innerHTML = `
-      <div class="kpi-card">
+      <div class="kpi-card kpi-urgent">
         <div class="kpi-top"><span>URGENT ITEMS</span><span>🔴</span></div>
         <div class="kpi-val">${urgentBeans.length} / ${beans.length} รายการ</div>
         <div class="kpi-sub">รายการที่ต้องสั่งซื้อเร่งด่วน (Bridge Order) เพื่อป้องกันของขาด</div>
@@ -664,61 +723,64 @@
       document.getElementById("lastSyncPill").textContent = "อัปเดตข้อมูลล่าสุด • " + formatThaiDate(latestBean.updated);
     }
 
-    document.getElementById("cardsContainer").innerHTML = filtered.map(b => `
-      <div class="bean-card">
-        <div class="bean-top">
-          <div>
-            <h3 class="bean-title">${b.name}</h3>
-            <div class="bean-meta">
-              Main: <strong>${b.main}</strong> ${b.sub && b.sub !== "-" ? `• Sub: ${b.sub}` : ""}
-              <br>${b.updated && b.updated !== "-" ? `อัปเดต ${formatThaiDate(b.updated)}` : ""}
-            </div>
-          </div>
-          <span class="badge ${getBadgeClass(b.status)}">${b.status || "รอพิจารณา"}</span>
-        </div>
-
-        <div class="sub-metrics">
-          <div>
-            <div class="sm-label">Current Stock</div>
-            <div class="sm-val">${b.stock}</div>
-          </div>
-          <div>
-            <div class="sm-label">Run-out Date</div>
-            <div class="sm-val">${b.runOut}</div>
-          </div>
-          <div>
-            <div class="sm-label">Order Plan</div>
-            <div class="sm-val">${b.orderPlan}</div>
-          </div>
-          <div>
-            <div class="sm-label">Budget</div>
-            <div class="sm-val">${b.budget}</div>
-          </div>
-        </div>
-
-        <div class="detail-list" style="margin-bottom: 12px;">
-          <div class="detail-row"><span class="detail-key">Coverage:</span><span class="detail-val">${b.coverage}</span></div>
-          <div class="detail-row"><span class="detail-key">Remark:</span><span class="detail-val">${b.remark}</span></div>
-        </div>
-
-        ${b.bigLotReq && b.bigLotReq !== "-" ? `
-          <div class="big-lot-box">
-            <div class="big-lot-box-inner">
-              <div class="big-lot-title">
-                <span>📦 Big Lot 2027</span>
-                ${b.bigLotStatus ? `<span class="badge ${getBadgeClass(b.bigLotStatus)}" style="font-size: 0.72rem; padding: 2px 10px;">${b.bigLotStatus}</span>` : ""}
-              </div>
-              <div class="detail-list">
-                <div class="detail-row"><span class="detail-key">Annual Req.:</span><span class="detail-val">${b.bigLotReq} ${b.bigLotBudget && b.bigLotBudget !== "-" ? `(Budget: ${b.bigLotBudget})` : ""}</span></div>
-                ${b.bigLotPlan && b.bigLotPlan !== "-" ? `<div class="detail-row"><span class="detail-key">Order Plan:</span><span class="detail-val">${b.bigLotPlan}</span></div>` : ""}
-                ${b.bigLotDeadline && b.bigLotDeadline !== "-" ? `<div class="detail-row"><span class="detail-key">PO Deadline:</span><span class="detail-val"><strong>${b.bigLotDeadline}</strong></span></div>` : ""}
-                ${b.bigLotRemark && b.bigLotRemark !== "-" ? `<div class="detail-row"><span class="detail-key">Remark:</span><span class="detail-val">${b.bigLotRemark}</span></div>` : ""}
+    document.getElementById("cardsContainer").innerHTML = filtered.map(b => {
+      const statusType = getStatusType(b.status);
+      return `
+        <div class="bean-card card-${statusType}">
+          <div class="bean-top">
+            <div>
+              <h3 class="bean-title">${b.name}</h3>
+              <div class="bean-meta">
+                Main: <strong>${b.main}</strong> ${b.sub && b.sub !== "-" ? `• Sub: ${b.sub}` : ""}
+                <br>${b.updated && b.updated !== "-" ? `อัปเดต ${formatThaiDate(b.updated)}` : ""}
               </div>
             </div>
+            <span class="badge ${statusType}">${b.status || "รอพิจารณา"}</span>
           </div>
-        ` : ""}
-      </div>
-    `).join("");
+
+          <div class="sub-metrics">
+            <div>
+              <div class="sm-label">Current Stock</div>
+              <div class="sm-val highlight-metric">${b.stock}</div>
+            </div>
+            <div>
+              <div class="sm-label">Run-out Date</div>
+              <div class="sm-val highlight-metric">${b.runOut}</div>
+            </div>
+            <div>
+              <div class="sm-label">Order Plan</div>
+              <div class="sm-val">${b.orderPlan}</div>
+            </div>
+            <div>
+              <div class="sm-label">Budget</div>
+              <div class="sm-val">${b.budget}</div>
+            </div>
+          </div>
+
+          <div class="detail-list" style="margin-bottom: 12px;">
+            <div class="detail-row"><span class="detail-key">Coverage:</span><span class="detail-val">${b.coverage}</span></div>
+            <div class="detail-row"><span class="detail-key">Remark:</span><span class="detail-val">${b.remark}</span></div>
+          </div>
+
+          ${b.bigLotReq && b.bigLotReq !== "-" ? `
+            <div class="big-lot-box">
+              <div class="big-lot-box-inner">
+                <div class="big-lot-title">
+                  <span>📦 Big Lot 2027</span>
+                  ${b.bigLotStatus ? `<span class="badge ${getStatusType(b.bigLotStatus)}" style="font-size: 0.72rem; padding: 2px 10px;">${b.bigLotStatus}</span>` : ""}
+                </div>
+                <div class="detail-list">
+                  <div class="detail-row"><span class="detail-key">Annual Req.:</span><span class="detail-val">${b.bigLotReq} ${b.bigLotBudget && b.bigLotBudget !== "-" ? `(Budget: ${b.bigLotBudget})` : ""}</span></div>
+                  ${b.bigLotPlan && b.bigLotPlan !== "-" ? `<div class="detail-row"><span class="detail-key">Order Plan:</span><span class="detail-val">${b.bigLotPlan}</span></div>` : ""}
+                  ${b.bigLotDeadline && b.bigLotDeadline !== "-" ? `<div class="detail-row"><span class="detail-key">PO Deadline:</span><span class="detail-val"><strong>${b.bigLotDeadline}</strong></span></div>` : ""}
+                  ${b.bigLotRemark && b.bigLotRemark !== "-" ? `<div class="detail-row"><span class="detail-key">Remark:</span><span class="detail-val">${b.bigLotRemark}</span></div>` : ""}
+                </div>
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }).join("");
   }
 
   render();
