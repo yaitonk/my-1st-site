@@ -922,9 +922,21 @@
     `;
 
     document.getElementById("blendGrid").innerHTML = parsedData.blends.map(b => {
-      const match = b.match(/^(.*)\s+(\S+\s+\d+%.*)$/);
-      const title = match ? match[1].trim() : b;
-      const ratio = match ? match[2].trim().toLowerCase() : "";
+      const slashIdx = b.indexOf("/");
+      let title = b;
+      let ratio = "";
+
+      if (slashIdx !== -1) {
+        // ตัดตรงเครื่องหมาย / ตัวแรก (เช่น "supreme / thai 60%..." -> บน: "supreme", ล่าง: "thai 60%...")
+        title = b.slice(0, slashIdx).trim();
+        ratio = b.slice(slashIdx + 1).trim().toLowerCase();
+      } else {
+        // กรณีไม่มี / คั่นหลังชื่อเบลนด์
+        const match = b.match(/^(.*?)\s+([a-zA-Zก-๙]+\s+\d+%.*)$/);
+        title = match ? match[1].trim() : b;
+        ratio = match ? match[2].trim().toLowerCase() : "";
+      }
+
       return `
         <div class="blend-card">
           <div class="blend-name">${title}</div>
