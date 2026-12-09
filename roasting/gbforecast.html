@@ -9,12 +9,14 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* =========================================
-       Theme Variables (Light Mode Default)
+       1. Light Mode (Default)
        ========================================= */
     :root {
       --nav-bg: #0b1120;
       --hero-bg-start: #0f172a;
       --hero-bg-end: #172033;
+      --hero-text: #f8fafc;
+      --hero-muted: #94a3b8;
       --hero-card: #1e293b;
       --hero-border: #334155;
       
@@ -31,42 +33,49 @@
       --shadow-card: 0 2px 6px rgba(15, 23, 42, 0.04);
       --shadow-hover: 0 6px 14px rgba(15, 23, 42, 0.07);
 
-      /* Urgent Card Tints (Light) */
+      /* Urgent Card Tints */
       --urgent-card-bg: linear-gradient(180deg, #fffafa 0%, #ffffff 35%);
+      --urgent-top-color: #ef4444;
       --urgent-border: #fecaca;
       --urgent-sub-bg: #fef2f2;
       --urgent-text: #b91c1c;
 
-      /* Normal Card Tints (Light) */
+      /* Normal Card Tints */
+      --normal-top-color: #f59e0b;
       --normal-sub-bg: #fffbeb;
       --normal-sub-border: #fde68a;
       --normal-text: #b45309;
 
-      /* Later Card Tints (Light) */
+      /* Later Card Tints */
+      --later-top-color: #0ea5e9;
       --later-sub-bg: #f0f9ff;
       --later-sub-border: #bae6fd;
       --later-text: #0369a1;
 
-      /* Badges (Light) */
+      /* Badges */
+      --badge-urgent-bg: #ef4444;
+      --badge-urgent-text: #ffffff;
       --badge-normal-bg: #fef3c7;
       --badge-normal-text: #92400e;
       --badge-normal-border: #fde68a;
-
       --badge-later-bg: #e0f2fe;
       --badge-later-text: #075985;
       --badge-later-border: #bae6fd;
 
-      /* Stepper (Light) */
+      /* Stepper */
       --step-idle-bg: #f1f5f9;
       --step-idle-text: #94a3b8;
       --step-idle-border: #e2e8f0;
       --step-done-bg: #ecfdf5;
       --step-done-text: #065f46;
       --step-done-border: #a7f3d0;
+      --step-curr-bg: #10b981;
+      --step-curr-text: #ffffff;
+      --step-curr-border: #059669;
     }
 
     /* =========================================
-       Dark Mode Overrides
+       2. Dark Mode Overrides
        ========================================= */
     [data-theme="dark"] {
       --body-bg: #0b1120;
@@ -78,23 +87,19 @@
       --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.25);
       --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.4);
 
-      /* Urgent Card Tints (Dark) */
       --urgent-card-bg: linear-gradient(180deg, #271720 0%, #151e31 40%);
       --urgent-border: rgba(239, 68, 68, 0.45);
       --urgent-sub-bg: rgba(239, 68, 68, 0.12);
       --urgent-text: #fca5a5;
 
-      /* Normal Card Tints (Dark) */
       --normal-sub-bg: rgba(245, 158, 11, 0.12);
       --normal-sub-border: rgba(245, 158, 11, 0.3);
       --normal-text: #fcd34d;
 
-      /* Later Card Tints (Dark) */
       --later-sub-bg: rgba(14, 165, 233, 0.12);
       --later-sub-border: rgba(14, 165, 233, 0.3);
       --later-text: #7dd3fc;
 
-      /* Badges (Dark) */
       --badge-normal-bg: rgba(245, 158, 11, 0.18);
       --badge-normal-text: #fcd34d;
       --badge-normal-border: rgba(245, 158, 11, 0.35);
@@ -103,13 +108,73 @@
       --badge-later-text: #7dd3fc;
       --badge-later-border: rgba(14, 165, 233, 0.35);
 
-      /* Stepper (Dark) */
       --step-idle-bg: #0f172a;
       --step-idle-text: #64748b;
       --step-idle-border: #26334d;
       --step-done-bg: rgba(16, 185, 129, 0.15);
       --step-done-text: #6ee7b7;
       --step-done-border: rgba(16, 185, 129, 0.35);
+    }
+
+    /* =========================================
+       3. E-Ink Reader Mode (High-Contrast Paper)
+       ========================================= */
+    [data-theme="eink"] {
+      --nav-bg: #f4f2ec;
+      --hero-bg-start: #f4f2ec;
+      --hero-bg-end: #f4f2ec;
+      --hero-text: #111111;
+      --hero-muted: #444444;
+      --hero-card: #fbfaf6;
+      --hero-border: #111111;
+
+      --accent: #111111;
+      --accent-light: #111111;
+      --accent-pill-bg: #e8e5dc;
+
+      --body-bg: #f4f2ec;
+      --card-bg: #fbfaf6;
+      --sub-bg: #efece3;
+      --text-main: #111111;
+      --text-muted: #444444;
+      --border-light: #222222;
+      --shadow-card: none;
+      --shadow-hover: none;
+
+      --urgent-card-bg: #fbfaf6;
+      --urgent-top-color: #111111;
+      --urgent-border: #111111;
+      --urgent-sub-bg: #e6e2d6;
+      --urgent-text: #000000;
+
+      --normal-top-color: #555555;
+      --normal-sub-bg: #efece3;
+      --normal-sub-border: #444444;
+      --normal-text: #111111;
+
+      --later-top-color: #888888;
+      --later-sub-bg: #efece3;
+      --later-sub-border: #666666;
+      --later-text: #111111;
+
+      --badge-urgent-bg: #111111;
+      --badge-urgent-text: #fbfaf6;
+      --badge-normal-bg: #e6e2d6;
+      --badge-normal-text: #111111;
+      --badge-normal-border: #111111;
+      --badge-later-bg: #fbfaf6;
+      --badge-later-text: #111111;
+      --badge-later-border: #555555;
+
+      --step-idle-bg: #fbfaf6;
+      --step-idle-text: #555555;
+      --step-idle-border: #888888;
+      --step-done-bg: #e6e2d6;
+      --step-done-text: #111111;
+      --step-done-border: #111111;
+      --step-curr-bg: #111111;
+      --step-curr-text: #fbfaf6;
+      --step-curr-border: #111111;
     }
 
     * { box-sizing: border-box; }
@@ -122,6 +187,10 @@
       line-height: 1.6;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
+    [data-theme="eink"] * {
+      transition: none !important;
+      box-shadow: none !important;
+    }
 
     /* Top Nav */
     .navbar {
@@ -132,6 +201,7 @@
       top: 0;
       z-index: 50;
     }
+    [data-theme="eink"] .navbar { border-bottom-width: 2px; }
     .nav-inner {
       max-width: 1120px;
       margin: 0 auto;
@@ -142,7 +212,7 @@
       gap: 12px;
     }
     .brand {
-      color: #f8fafc;
+      color: var(--hero-text);
       font-weight: 700;
       font-size: 1rem;
       display: flex;
@@ -161,18 +231,17 @@
       font-size: 0.85rem;
     }
     .nav-links a {
-      color: #94a3b8;
+      color: var(--hero-muted);
       text-decoration: none;
-      transition: color 0.15s;
     }
-    .nav-links a:hover { color: #ffffff; }
+    .nav-links a:hover { color: var(--hero-text); }
 
     /* Theme Toggle Button */
     .theme-btn {
       background: #1e293b;
       border: 1px solid #334155;
       color: #f8fafc;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
@@ -181,20 +250,22 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.15s;
     }
-    .theme-btn:hover {
-      background: #334155;
-      border-color: #475569;
+    .theme-btn:hover { background: #334155; }
+    [data-theme="eink"] .theme-btn {
+      background: #fbfaf6;
+      border: 1.5px solid #111111;
+      color: #111111;
     }
 
     /* Hero Section */
     .hero {
       background: linear-gradient(180deg, var(--hero-bg-start) 0%, var(--hero-bg-end) 100%);
-      color: #f8fafc;
+      color: var(--hero-text);
       padding: 44px 24px 52px;
       border-bottom: 1px solid var(--hero-border);
     }
+    [data-theme="eink"] .hero { border-bottom-width: 2px; }
     .hero-inner {
       max-width: 1120px;
       margin: 0 auto;
@@ -210,6 +281,7 @@
       border-radius: 999px;
       margin-bottom: 14px;
     }
+    [data-theme="eink"] .pill { border-color: #111111; }
     .hero-title {
       font-size: 2.1rem;
       font-weight: 700;
@@ -217,9 +289,15 @@
       line-height: 1.25;
       letter-spacing: -0.01em;
     }
-    .hero-title span { color: var(--accent-light); }
+    .hero-title span {
+      color: var(--accent-light);
+    }
+    [data-theme="eink"] .hero-title span {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
     .hero-desc {
-      color: #94a3b8;
+      color: var(--hero-muted);
       font-size: 0.98rem;
       max-width: 720px;
       margin: 0 0 32px;
@@ -237,9 +315,17 @@
       border-radius: 12px;
       padding: 18px 20px;
     }
+    [data-theme="eink"] .kpi-card {
+      border-width: 1.5px;
+      border-radius: 8px;
+    }
     .kpi-card.kpi-urgent {
       border-color: rgba(239, 68, 68, 0.45);
       background: linear-gradient(145deg, #271b24 0%, #1e293b 100%);
+    }
+    [data-theme="eink"] .kpi-card.kpi-urgent {
+      border: 2px solid #111111;
+      background: #e6e2d6;
     }
     .kpi-top {
       display: flex;
@@ -249,20 +335,21 @@
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #94a3b8;
+      color: var(--hero-muted);
       margin-bottom: 8px;
     }
     .kpi-val {
       font-size: 1.65rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--hero-text);
       font-variant-numeric: tabular-nums;
       margin-bottom: 6px;
     }
     .kpi-urgent .kpi-val { color: #fca5a5; }
+    [data-theme="eink"] .kpi-urgent .kpi-val { color: #000000; }
     .kpi-sub {
       font-size: 0.8rem;
-      color: #94a3b8;
+      color: var(--hero-muted);
       line-height: 1.4;
     }
 
@@ -273,7 +360,7 @@
       padding: 40px 24px 64px;
     }
 
-    /* Section Header with Left Orange Accent Bar */
+    /* Section Header */
     .section-header {
       border-left: 4px solid var(--accent);
       padding-left: 16px;
@@ -318,6 +405,12 @@
     .blend-card:nth-child(2) { border-left-color: #0284c7; }
     .blend-card:nth-child(3) { border-left-color: #d97706; }
     .blend-card:nth-child(4) { border-left-color: #7c3aed; }
+    [data-theme="eink"] .blend-card {
+      border-width: 1.5px;
+      border-left-width: 5px;
+      border-left-color: #111111 !important;
+      border-radius: 8px;
+    }
     .blend-name {
       font-weight: 700;
       font-size: 1rem;
@@ -348,6 +441,7 @@
       color: var(--text-main);
       font-family: inherit;
     }
+    [data-theme="eink"] .search-box { border-width: 1.5px; }
     .search-box::placeholder { color: var(--text-muted); }
     .btn {
       padding: 9px 14px;
@@ -359,13 +453,14 @@
       cursor: pointer;
       font-weight: 500;
       font-family: inherit;
-      transition: all 0.15s;
     }
+    [data-theme="eink"] .btn { border-width: 1.5px; }
     .btn:hover { border-color: var(--text-muted); }
     .btn.active {
       background: var(--accent);
       color: #ffffff;
       border-color: var(--accent);
+      font-weight: 600;
     }
 
     /* 2-Column Grid */
@@ -386,17 +481,26 @@
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
     }
     .bean-card:hover {
       transform: translateY(-2px);
       box-shadow: var(--shadow-hover);
     }
+    [data-theme="eink"] .bean-card {
+      border-width: 1.5px;
+      border-top-width: 5px;
+      border-radius: 8px;
+    }
+    [data-theme="eink"] .bean-card:hover { transform: none; }
 
     .bean-card.card-urgent {
-      border-top-color: #ef4444;
+      border-top-color: var(--urgent-top-color);
       border-color: var(--urgent-border);
       background: var(--urgent-card-bg);
+    }
+    [data-theme="eink"] .bean-card.card-urgent {
+      border-width: 2px;
+      border-top-width: 6px;
     }
     .bean-card.card-urgent .sub-metrics {
       background: var(--urgent-sub-bg);
@@ -404,14 +508,15 @@
     }
     .bean-card.card-urgent .highlight-metric { color: var(--urgent-text); }
 
-    .bean-card.card-normal { border-top-color: #f59e0b; }
+    .bean-card.card-normal { border-top-color: var(--normal-top-color); }
     .bean-card.card-normal .sub-metrics {
       background: var(--normal-sub-bg);
       border-color: var(--normal-sub-border);
     }
     .bean-card.card-normal .highlight-metric { color: var(--normal-text); }
 
-    .bean-card.card-later { border-top-color: #0ea5e9; }
+    .bean-card.card-later { border-top-color: var(--later-top-color); }
+    [data-theme="eink"] .bean-card.card-later { border-style: dashed; border-top-style: solid; }
     .bean-card.card-later .sub-metrics {
       background: var(--later-sub-bg);
       border-color: var(--later-sub-border);
@@ -448,7 +553,7 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .badge.urgent { background: #ef4444; color: #ffffff; box-shadow: 0 1px 3px rgba(239, 68, 68, 0.3); }
+    .badge.urgent { background: var(--badge-urgent-bg); color: var(--badge-urgent-text); }
     .badge.normal { background: var(--badge-normal-bg); color: var(--badge-normal-text); border: 1px solid var(--badge-normal-border); }
     .badge.later { background: var(--badge-later-bg); color: var(--badge-later-text); border: 1px solid var(--badge-later-border); }
 
@@ -470,9 +575,7 @@
     .detail-key { color: var(--text-muted); min-width: 92px; font-weight: 500; flex-shrink: 0; }
     .detail-val { color: var(--text-main); flex: 1; }
 
-    /* =========================================
-       Progress Stepper (วางใต้ Remark ก่อน Big Lot + แสดงวันที่ด้านใต้)
-       ========================================= */
+    /* Progress Stepper */
     .step-tracker {
       margin-top: 14px;
       padding-top: 12px;
@@ -507,8 +610,8 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
-      transition: all 0.2s;
     }
+    [data-theme="eink"] .step-pill { border-style: dashed; }
     .step-pill-title {
       display: flex;
       align-items: center;
@@ -526,15 +629,13 @@
       background: var(--step-done-bg);
       color: var(--step-done-text);
       border-color: var(--step-done-border);
+      border-style: solid;
     }
     .step-pill.current {
-      background: #10b981;
-      color: #ffffff;
-      border-color: #059669;
-      box-shadow: 0 1px 3px rgba(16, 185, 129, 0.25);
-    }
-    .step-pill.current .step-pill-date {
-      opacity: 0.95;
+      background: var(--step-curr-bg);
+      color: var(--step-curr-text);
+      border-color: var(--step-curr-border);
+      border-style: solid;
     }
 
     /* กล่อง Big Lot 2027 */
@@ -581,12 +682,12 @@
           <a href="#blends">1. สัดส่วน Blend 2027</a>
           <a href="#inventory">2. สถานะสารกาแฟ & แผนสั่งซื้อ</a>
         </div>
-        <button class="theme-btn" id="themeToggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+        <button class="theme-btn" id="themeToggle" onclick="cycleTheme()">☀️ Light Mode</button>
       </div>
     </div>
   </nav>
 
-  <!-- Dark Hero Section -->
+  <!-- Hero Section -->
   <header class="hero" id="overview">
     <div class="hero-inner">
       <div class="pill" id="lastSyncPill">อัปเดตล่าสุด: กำลังโหลด...</div>
@@ -629,7 +730,6 @@
         <button class="btn" id="sortBtn" onclick="toggleSort()">เวลา: ล่าสุดก่อน ↓</button>
       </div>
 
-      <!-- แสดงรายการเมล็ดกาแฟเป็นคู่ (2 คอลัมน์) -->
       <div class="beans-grid" id="cardsContainer"></div>
     </section>
 
@@ -638,7 +738,6 @@
 <script>
   // =========================================================================
   // ✏️ ก๊อปปี้ข้อความจาก Logseq มาวางทับในนี้ได้เลย
-  // เพิ่มวันที่ในแต่ละขั้นได้ด้วย pr-date:: / po-date:: / stock-date::
   // =========================================================================
   const logseqRawData = `
 - [[gb forecast 2027/casa]]
@@ -740,24 +839,31 @@
   let isNewestFirst = true;
 
   // =========================================================================
-  // Theme Switcher (Light / Dark Mode)
+  // 3-Mode Theme Switcher (Light -> Dark -> E-Ink)
   // =========================================================================
+  const THEMES = ["light", "dark", "eink"];
+  const THEME_LABELS = {
+    light: "☀️ Light Mode",
+    dark: "🌙 Dark Mode",
+    eink: "📖 E-Ink Reader"
+  };
+
   function initTheme() {
-    const savedTheme = localStorage.getItem("gb_inventory_theme") || "light";
-    applyTheme(savedTheme);
+    const saved = localStorage.getItem("gb_inventory_theme");
+    const initial = THEMES.includes(saved) ? saved : "light";
+    applyTheme(initial);
   }
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     const btn = document.getElementById("themeToggle");
-    if (btn) {
-      btn.textContent = theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
-    }
+    if (btn) btn.textContent = THEME_LABELS[theme];
   }
 
-  function toggleTheme() {
-    const current = document.documentElement.getAttribute("data-theme");
-    const next = current === "dark" ? "light" : "dark";
+  function cycleTheme() {
+    const current = document.documentElement.getAttribute("data-theme") || "light";
+    const nextIdx = (THEMES.indexOf(current) + 1) % THEMES.length;
+    const next = THEMES[nextIdx];
     localStorage.setItem("gb_inventory_theme", next);
     applyTheme(next);
   }
@@ -904,7 +1010,6 @@
     render();
   }
 
-  // สร้าง HTML แถบ Progress 3 ขั้นตอน + วันที่ด้านใต้ทุกช่อง
   function renderStepBar(bean) {
     const level = parseStepLevel(bean.step);
     const steps = [
@@ -969,7 +1074,6 @@
       </div>
     `;
 
-    // Blend Cards (ตัดตรง / ตัวแรก + ตัวพิมพ์เล็กทั้งหมดบรรทัดล่าง)
     document.getElementById("blendGrid").innerHTML = parsedData.blends.map(b => {
       const slashIdx = b.indexOf("/");
       let title = b;
@@ -1048,7 +1152,6 @@
             <div class="detail-row"><span class="detail-key">Remark:</span><span class="detail-val">${b.remark}</span></div>
           </div>
 
-          <!-- แถบ Progress 3 ขั้นตอน + วันที่ด้านใต้ทุกช่อง -->
           ${renderStepBar(b)}
 
           ${b.bigLotReq && b.bigLotReq !== "-" ? `
