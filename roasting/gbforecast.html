@@ -922,9 +922,9 @@
     `;
 
     document.getElementById("blendGrid").innerHTML = parsedData.blends.map(b => {
-      const match = b.match(/^([^\d]+)(.*)$/);
+      const match = b.match(/^(.*)\s+(\S+\s+\d+%.*)$/);
       const title = match ? match[1].trim() : b;
-      const ratio = match ? match[2].trim() : "";
+      const ratio = match ? match[2].trim().toLowerCase() : "";
       return `
         <div class="blend-card">
           <div class="blend-name">${title}</div>
