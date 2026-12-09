@@ -350,30 +350,11 @@
     .detail-key { color: var(--text-muted); min-width: 92px; font-weight: 500; flex-shrink: 0; }
     .detail-val { color: var(--text-main); flex: 1; }
 
-    .big-lot-box {
-      padding-top: 12px;
-      border-top: 1px dashed var(--border-light);
-      font-size: 0.84rem;
-      margin-bottom: 12px;
-    }
-    .big-lot-box-inner {
-      background: #f8fafc;
-      padding: 10px 12px;
-      border-radius: 8px;
-    }
-    .big-lot-title {
-      font-weight: 700;
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
     /* =========================================
-       แถบ Progress 3 ขั้นตอน (PR -> PO -> Stock)
+       แถบ Progress 3 ขั้นตอน (วางใต้ Remark ก่อน Big Lot)
        ========================================= */
     .step-tracker {
-      margin-top: auto;
+      margin-top: 14px;
       padding-top: 12px;
       border-top: 1px solid var(--border-light);
     }
@@ -417,6 +398,26 @@
       color: #ffffff;
       border-color: #059669;
       box-shadow: 0 1px 3px rgba(16, 185, 129, 0.25);
+    }
+
+    /* กล่อง Big Lot 2027 (อยู่ล่างสุดต่อจาก Order Progress) */
+    .big-lot-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-light);
+      font-size: 0.84rem;
+    }
+    .big-lot-box-inner {
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+    .big-lot-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     @media (max-width: 820px) {
@@ -611,7 +612,6 @@
     return isNaN(d) ? null : d;
   }
 
-  // แปลงค่า step:: เป็นเลขขั้น 0 - 3
   function parseStepLevel(val) {
     if (!val || val === "-") return 0;
     const v = val.toLowerCase();
@@ -713,7 +713,6 @@
     render();
   }
 
-  // สร้าง HTML แถบ Progress 3 ขั้นตอน
   function renderStepBar(stepVal) {
     const level = parseStepLevel(stepVal);
     const steps = [
@@ -836,10 +835,13 @@
             </div>
           </div>
 
-          <div class="detail-list" style="margin-bottom: 12px;">
+          <div class="detail-list">
             <div class="detail-row"><span class="detail-key">Coverage:</span><span class="detail-val">${b.coverage}</span></div>
             <div class="detail-row"><span class="detail-key">Remark:</span><span class="detail-val">${b.remark}</span></div>
           </div>
+
+          <!-- แถบ Progress 3 ขั้นตอน (วางใต้ Remark ก่อน Big Lot) -->
+          ${renderStepBar(b.step)}
 
           ${b.bigLotReq && b.bigLotReq !== "-" ? `
             <div class="big-lot-box">
@@ -857,9 +859,6 @@
               </div>
             </div>
           ` : ""}
-
-          <!-- แถบ Progress 3 ขั้นตอนด้านล่างสุด -->
-          ${renderStepBar(b.step)}
         </div>
       `;
     }).join("");
