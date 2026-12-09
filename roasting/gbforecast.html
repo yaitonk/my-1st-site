@@ -42,7 +42,7 @@
       z-index: 50;
     }
     .nav-inner {
-      max-width: 1040px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -78,7 +78,7 @@
       padding: 44px 24px 52px;
     }
     .hero-inner {
-      max-width: 1040px;
+      max-width: 1120px;
       margin: 0 auto;
     }
     .pill {
@@ -145,7 +145,7 @@
 
     /* Main Content Canvas */
     .main {
-      max-width: 1040px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 40px 24px 64px;
     }
@@ -237,71 +237,87 @@
       border-color: var(--hero-bg);
     }
 
+    /* =========================================
+       2-Column Grid สำหรับรายการเมล็ดกาแฟ (เรียงเป็นคู่)
+       ========================================= */
+    .beans-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
     /* Inventory Cards */
     .bean-card {
       background: var(--card-bg);
       border: 1px solid var(--border-light);
       border-radius: 12px;
-      padding: 22px 24px;
-      margin-bottom: 16px;
+      padding: 20px 22px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      display: flex;
+      flex-direction: column;
     }
     .bean-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
       border-bottom: 1px solid var(--border-light);
-      flex-wrap: wrap;
     }
     .bean-title {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 700;
       margin: 0;
       color: var(--text-main);
+      word-break: break-word;
     }
     .bean-meta {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       margin-top: 4px;
+      line-height: 1.45;
     }
     .badge {
-      padding: 4px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 600;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .badge.urgent { background: #fee2e2; color: #991b1b; }
     .badge.normal { background: #fef3c7; color: #92400e; }
     .badge.later { background: #e0f2fe; color: #075985; }
 
-    /* Sub-metrics inside card */
+    /* Sub-metrics inside card (จัดเป็น 2x2 ให้พอดีกับการ์ดคู่) */
     .sub-metrics {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 14px;
       background: #f8fafc;
       border: 1px solid var(--border-light);
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-radius: 8px;
       margin-bottom: 14px;
     }
-    .sm-label { font-size: 0.75rem; color: var(--text-muted); }
-    .sm-val { font-size: 1rem; font-weight: 700; color: var(--text-main); font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .sm-label { font-size: 0.72rem; color: var(--text-muted); }
+    .sm-val { font-size: 0.92rem; font-weight: 700; color: var(--text-main); font-variant-numeric: tabular-nums; margin-top: 1px; }
 
-    .detail-list { display: grid; gap: 6px; font-size: 0.9rem; }
+    .detail-list { display: grid; gap: 6px; font-size: 0.86rem; }
     .detail-row { display: flex; gap: 8px; }
-    .detail-key { color: var(--text-muted); min-width: 105px; font-weight: 500; }
+    .detail-key { color: var(--text-muted); min-width: 92px; font-weight: 500; flex-shrink: 0; }
     .detail-val { color: var(--text-main); flex: 1; }
 
     .big-lot-box {
-      margin-top: 14px;
-      padding-top: 14px;
+      margin-top: auto;
+      padding-top: 12px;
       border-top: 1px dashed var(--border-light);
-      font-size: 0.88rem;
+      font-size: 0.84rem;
+    }
+    .big-lot-box-inner {
+      margin-top: 12px;
     }
     .big-lot-title {
       font-weight: 700;
@@ -311,6 +327,9 @@
       gap: 8px;
     }
 
+    @media (max-width: 820px) {
+      .beans-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 640px) {
       .hero-title { font-size: 1.6rem; }
       .nav-links { display: none; }
@@ -374,15 +393,15 @@
         <button class="btn" id="sortBtn" onclick="toggleSort()">เวลา: ล่าสุดก่อน ↓</button>
       </div>
 
-      <div id="cardsContainer"></div>
+      <!-- แสดงรายการเมล็ดกาแฟเป็นคู่ (2 คอลัมน์) -->
+      <div class="beans-grid" id="cardsContainer"></div>
     </section>
 
   </main>
 
 <script>
   // =========================================================================
-  // ✏️ ก๊อปปี้ข้อความจาก Logseq มาวางทับในนี้ได้เลย (ไม่ต้องลบ [[ ]] หรือ == ==)
-  // ใส่บรรทัด "- updated: YYYY-MM-DD HH:MM" ใต้ชื่อเมล็ดกาแฟเพื่อเรียงตามเวลาจริง
+  // ✏️ ก๊อปปี้ข้อความจาก Logseq มาวางทับในนี้ได้เลย (รองรับ ::, ^^ ^^, == == และบรรทัดว่าง)
   // =========================================================================
   const logseqRawData = `
 - [[gb forecast 2027/casa]]
@@ -390,56 +409,6 @@
   - [[bon bon]] thai 30% / lao 70%
   - [[amber]] thai 25% / lao 25% / vietnam 50%
   - [[brownie]] [[moo moo]] brazil 30% / lao 70%
-
-- [[thai/ห้วยชมพู/washed/BBB]]
-  - updated: 2026-12-09 11:20
-  - roasting plan
-    - main: [[supreme/thai]]
-    - sub-blend: [[bon bon]] , [[amber]]
-  - stock ==เร่งด่วน==
-    - current-stock: 1,000 kg
-    - run-out-date: [[31-01-2027]]
-    - order-plan: สั่งเพิ่มอีก ==1,000== kg จาก [[BBB]] เจ้าเดิม
-    - coverage: [[01-02-2027]] - [[31-03-2027]]
-    - budget: ==290,000== บาท (290 บาท/kg)
-    - remark: bridge order to prevent stockout while awaiting the bulk shipment. (สั่งซื้อเชื่อมช่วงเพื่อป้องกันของขาด ระหว่างรอล็อตใหญ่)
-  - big lot 2027 ==สั่งทีหลังได้==
-    - annual-req.: 5,500 kg ( 1 เมษายน 2027 - 31 มีนาคม 2028)
-    - budget: 1,650,000 บาท (300 บาท/kg)
-    - order-plan: อาจจะซอยสั่ง สองรอบได้
-    - remark: in progress กำลังดำเนินการวางแผนการจัดซื้ออยู่ ยังไม่แล้วเสร็จ (รอคอนเฟิร์มจำนวนกับซัพ 2 เจ้า)
-    - po-deadline: [[01-03-2027]]
-
-- [[brazil/santos/natural/BBB]]
-  - updated: 2026-12-09 10:45
-  - roasting plan
-    - main: [[brownie]] , [[moo moo]]
-    - sub-blend: [[supreme]]
-  - stock ==เร่งด่วน==
-    - current-stock: 30 kg
-    - run-out-date: [[11-12-2026]]
-    - order-plan: สั่งเพิ่มอีก ==600== kg จาก [[BBB]] เจ้าเดิม
-    - coverage: [[12-06-2027]] - [[15-03-2027]]
-    - budget: ==228,000== บาท (380 บาท/kg)
-    - remark: bridge order to prevent stockout while awaiting the bulk shipment. (สั่งซื้อเชื่อมช่วงเพื่อป้องกันของขาด ระหว่างรอล็อตใหญ่)
-  - big lot 2027 ==ยังไม่รีบมาก==
-    - annual-req.: 2,400 kg ( 1 เมษายน 2027 - 31 มีนาคม 2028)
-    - budget: 960,000 บาท (400 บาท/kg)
-    - remark: in progress กำลังดำเนินการวางแผนการจัดซื้ออยู่ ยังไม่แล้วเสร็จ (ซัพไม่มีของตอนนี้)
-    - po-deadline: [[15-02-2027]]
-
-- [[ethiopia/chelba g1/washed/srima-happy]]
-  - updated: 2026-12-08 17:30
-  - roasting plan
-    - main: [[supreme/ethi]]
-    - option: [[SOE]] [[berry blossom]]
-  - stock ==ยังไม่รีบมาก==
-    - current-stock: 1,020 kg
-    - run-out-date: [[31-05-2027]]
-    - order-plan: สั่งเพิ่มอีก ==600== kg จาก [[srima-happy]] เจ้าเดิม
-    - coverage: [[01-06-2027]] - [[15-09-2027]]
-    - budget: ==360,000== บาท (600 บาท/kg)
-    - remark: pre-buying to secure stock against tight supply and next year's uncertainty. (สั่งซื้อล่วงหน้าเพื่อล็อกของไว้ รองรับสถานการณ์ซัพพลายตึงตัวและความไม่แน่นอนในปีหน้า)
 
 - [[myanmar/catuai/ยาซิน]]
 	-
@@ -463,32 +432,103 @@
 		  remark::
 		  po-deadline::
 
+- [[thai/ห้วยชมพู/washed/BBB]]
+  - updated:: [[09-12-2026]] 11:20
+  - roasting plan
+    - main:: [[supreme/thai]]
+    - sub-blend:: [[bon bon]] , [[amber]]
+  - stock ==เร่งด่วน==
+    - current-stock:: 1,000 kg
+    - run-out-date:: [[31-01-2027]]
+    - order-plan:: สั่งเพิ่มอีก ==1,000== kg จาก [[BBB]] เจ้าเดิม
+    - coverage:: [[01-02-2027]] - [[31-03-2027]]
+    - budget:: ==290,000== บาท (290 บาท/kg)
+    - remark:: bridge order to prevent stockout while awaiting the bulk shipment. (สั่งซื้อเชื่อมช่วงเพื่อป้องกันของขาด ระหว่างรอล็อตใหญ่)
+  - big lot 2027 ==สั่งทีหลังได้==
+    - annual-req.:: 5,500 kg ( 1 เมษายน 2027 - 31 มีนาคม 2028)
+    - budget:: 1,650,000 บาท (300 บาท/kg)
+    - order-plan:: อาจจะซอยสั่ง สองรอบได้
+    - remark:: in progress กำลังดำเนินการวางแผนการจัดซื้ออยู่ ยังไม่แล้วเสร็จ (รอคอนเฟิร์มจำนวนกับซัพ 2 เจ้า)
+    - po-deadline:: [[01-03-2027]]
+
+- [[brazil/santos/natural/BBB]]
+  - updated:: [[09-12-2026]] 10:45
+  - roasting plan
+    - main:: [[brownie]] , [[moo moo]]
+    - sub-blend:: [[supreme]]
+  - stock ==เร่งด่วน==
+    - current-stock:: 30 kg
+    - run-out-date:: [[11-12-2026]]
+    - order-plan:: สั่งเพิ่มอีก ==600== kg จาก [[BBB]] เจ้าเดิม
+    - coverage:: [[12-06-2027]] - [[15-03-2027]]
+    - budget:: ==228,000== บาท (380 บาท/kg)
+    - remark:: bridge order to prevent stockout while awaiting the bulk shipment. (สั่งซื้อเชื่อมช่วงเพื่อป้องกันของขาด ระหว่างรอล็อตใหญ่)
+  - big lot 2027 ==ยังไม่รีบมาก==
+    - annual-req.:: 2,400 kg ( 1 เมษายน 2027 - 31 มีนาคม 2028)
+    - budget:: 960,000 บาท (400 บาท/kg)
+    - remark:: in progress กำลังดำเนินการวางแผนการจัดซื้ออยู่ ยังไม่แล้วเสร็จ (ซัพไม่มีของตอนนี้)
+    - po-deadline:: [[15-02-2027]]
+
+- [[ethiopia/chelba g1/washed/srima-happy]]
+  - updated:: [[08-12-2026]] 17:30
+  - roasting plan
+    - main:: [[supreme/ethi]]
+    - option:: [[SOE]] [[berry blossom]]
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 1,020 kg
+    - run-out-date:: [[31-05-2027]]
+    - order-plan:: สั่งเพิ่มอีก ==600== kg จาก [[srima-happy]] เจ้าเดิม
+    - coverage:: [[01-06-2027]] - [[15-09-2027]]
+    - budget:: ==360,000== บาท (600 บาท/kg)
+    - remark:: pre-buying to secure stock against tight supply and next year's uncertainty. (สั่งซื้อล่วงหน้าเพื่อล็อกของไว้ รองรับสถานการณ์ซัพพลายตึงตัวและความไม่แน่นอนในปีหน้า)
   `;
 
   let currentFilter = "all";
   let isNewestFirst = true;
 
   function cleanText(str) {
-    return str.replace(/\[\[|\]\]|==/g, "").trim();
+    return str.replace(/\[\[|\]\]|==|\^\^/g, "").replace(/\s+/g, " ").trim();
   }
 
   function extractNumber(str) {
+    if (!str) return 0;
     const match = str.replace(/,/g, "").match(/(\d+(\.\d+)?)/);
     return match ? parseFloat(match[1]) : 0;
   }
 
+  function parseDateObj(dateStr) {
+    if (!dateStr) return null;
+    const clean = cleanText(dateStr);
+    const dmy = clean.match(/^(\d{1,2})-(\d{1,2})-(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);
+    if (dmy) {
+      return new Date(
+        parseInt(dmy[3]),
+        parseInt(dmy[2]) - 1,
+        parseInt(dmy[1]),
+        parseInt(dmy[4] || 0),
+        parseInt(dmy[5] || 0)
+      );
+    }
+    const d = new Date(clean.replace(" ", "T"));
+    return isNaN(d) ? null : d;
+  }
+
   function parseLogseq(raw) {
-    const blocks = raw.trim().split(/\n(?=- \[\[)/);
+    const blocks = raw.trim().split(/\n(?=-\s*\[\[)/);
     const blends = [];
     const beans = [];
 
     blocks.forEach(block => {
-      const lines = block.split("\n").map(l => l.trim()).filter(Boolean);
+      const lines = block
+        .split("\n")
+        .map(l => l.trim())
+        .filter(l => l !== "" && l !== "-");
+
       if (!lines.length) return;
 
-      const title = cleanText(lines[0].replace(/^- /, ""));
-      if (title.includes("gb forecast")) {
-        lines.slice(1).forEach(l => blends.push(cleanText(l.replace(/^- /, ""))));
+      const title = cleanText(lines[0].replace(/^-\s*/, ""));
+      if (title.toLowerCase().includes("gb forecast")) {
+        lines.slice(1).forEach(l => blends.push(cleanText(l.replace(/^-\s*/, ""))));
         return;
       }
 
@@ -500,31 +540,33 @@
 
       let section = "root";
       lines.slice(1).forEach(rawLine => {
-        const line = cleanText(rawLine.replace(/^- /, ""));
-        if (line.startsWith("updated:")) item.updated = line.replace("updated:", "").trim();
-        else if (line.startsWith("roasting plan")) section = "roast";
-        else if (line.startsWith("stock")) {
+        const line = cleanText(rawLine.replace(/^-\s*/, ""));
+        const getVal = (prefixRegex) => line.replace(prefixRegex, "").trim() || "-";
+
+        if (/^updated::?/i.test(line)) item.updated = getVal(/^updated::?/i);
+        else if (/^roasting plan/i.test(line)) section = "roast";
+        else if (/^stock/i.test(line)) {
           section = "stock";
-          item.status = line.replace("stock", "").trim();
-        } else if (line.startsWith("big lot")) {
+          item.status = line.replace(/^stock/i, "").trim();
+        } else if (/^big lot/i.test(line)) {
           section = "biglot";
-          item.bigLotStatus = line.replace(/big lot \d+/, "").trim();
+          item.bigLotStatus = line.replace(/^big lot \d*/i, "").trim();
         } else if (section === "roast") {
-          if (line.startsWith("main:")) item.main = line.replace("main:", "").trim();
-          if (line.startsWith("sub-blend:") || line.startsWith("option:")) item.sub = line.replace(/sub-blend:|option:/, "").trim();
+          if (/^main::?/i.test(line)) item.main = getVal(/^main::?/i);
+          if (/^(sub-blend|option)::?:?/i.test(line)) item.sub = getVal(/^(sub-blend|option)::?:?/i);
         } else if (section === "stock") {
-          if (line.startsWith("current-stock:")) item.stock = line.replace("current-stock:", "").trim();
-          if (line.startsWith("run-out-date:")) item.runOut = line.replace("run-out-date:", "").trim();
-          if (line.startsWith("order-plan:")) item.orderPlan = line.replace("order-plan:", "").trim();
-          if (line.startsWith("coverage:")) item.coverage = line.replace("coverage:", "").trim();
-          if (line.startsWith("budget:")) item.budget = line.replace("budget:", "").trim();
-          if (line.startsWith("remark:")) item.remark = line.replace("remark:", "").trim();
+          if (/^current-stock::?/i.test(line)) item.stock = getVal(/^current-stock::?/i);
+          if (/^run-out-date::?/i.test(line)) item.runOut = getVal(/^run-out-date::?/i);
+          if (/^order-plan::?/i.test(line)) item.orderPlan = getVal(/^order-plan::?/i);
+          if (/^coverage::?/i.test(line)) item.coverage = getVal(/^coverage::?/i);
+          if (/^budget::?/i.test(line)) item.budget = getVal(/^budget::?/i);
+          if (/^remark::?/i.test(line)) item.remark = getVal(/^remark::?/i);
         } else if (section === "biglot") {
-          if (line.startsWith("annual-req.:") || line.startsWith("annaul-req.:")) item.bigLotReq = line.replace(/ann(au|ua)l-req\.:/, "").trim();
-          if (line.startsWith("budget:")) item.bigLotBudget = line.replace("budget:", "").trim();
-          if (line.startsWith("order-plan:")) item.bigLotPlan = line.replace("order-plan:", "").trim();
-          if (line.startsWith("remark:")) item.bigLotRemark = line.replace("remark:", "").trim();
-          if (line.startsWith("po-deadline:")) item.bigLotDeadline = line.replace("po-deadline:", "").trim();
+          if (/^ann(au|ua)l-req\.?::?/i.test(line)) item.bigLotReq = getVal(/^ann(au|ua)l-req\.?::?/i);
+          if (/^budget::?/i.test(line)) item.bigLotBudget = getVal(/^budget::?/i);
+          if (/^order-plan::?/i.test(line)) item.bigLotPlan = getVal(/^order-plan::?/i);
+          if (/^remark::?/i.test(line)) item.bigLotRemark = getVal(/^remark::?/i);
+          if (/^po-deadline::?/i.test(line)) item.bigLotDeadline = getVal(/^po-deadline::?/i);
         }
       });
       beans.push(item);
@@ -541,9 +583,8 @@
   }
 
   function formatThaiDate(dateStr) {
-    if (!dateStr) return "-";
-    const d = new Date(dateStr.replace(" ", "T"));
-    if (isNaN(d)) return dateStr;
+    const d = parseDateObj(dateStr);
+    if (!d) return dateStr || "-";
     return d.toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "2-digit" }) + " • " +
            d.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" }) + " น.";
   }
@@ -566,7 +607,6 @@
   function render() {
     const beans = parsedData.beans;
 
-    // คำนวณ KPI 4 กล่องบน Hero Section อัตโนมัติ
     const urgentBeans = beans.filter(b => b.status.includes("เร่งด่วน"));
     const totalStockKg = beans.reduce((sum, b) => sum + extractNumber(b.stock), 0);
     const urgentBudget = urgentBeans.reduce((sum, b) => sum + extractNumber(b.budget), 0);
@@ -595,7 +635,6 @@
       </div>
     `;
 
-    // Render Blend Cards
     document.getElementById("blendGrid").innerHTML = parsedData.blends.map(b => {
       const match = b.match(/^([^\d]+)(.*)$/);
       const title = match ? match[1].trim() : b;
@@ -608,37 +647,34 @@
       `;
     }).join("");
 
-    // Filter & Sort Beans
     const q = document.getElementById("searchInput").value.toLowerCase();
     const filtered = beans
       .filter(b => currentFilter === "all" || b.status.includes(currentFilter))
       .filter(b => JSON.stringify(b).toLowerCase().includes(q))
       .sort((a, b) => {
-        const tA = new Date(a.updated.replace(" ", "T")).getTime() || 0;
-        const tB = new Date(b.updated.replace(" ", "T")).getTime() || 0;
+        const tA = parseDateObj(a.updated)?.getTime() || 0;
+        const tB = parseDateObj(b.updated)?.getTime() || 0;
         return isNewestFirst ? tB - tA : tA - tB;
       });
 
-    // Update Hero Pill Timestamp
     const latestBean = [...beans].sort((a, b) => 
-      (new Date(b.updated.replace(" ", "T")).getTime() || 0) - (new Date(a.updated.replace(" ", "T")).getTime() || 0)
+      (parseDateObj(b.updated)?.getTime() || 0) - (parseDateObj(a.updated)?.getTime() || 0)
     )[0];
     if (latestBean && latestBean.updated) {
       document.getElementById("lastSyncPill").textContent = "อัปเดตข้อมูลล่าสุด • " + formatThaiDate(latestBean.updated);
     }
 
-    // Render Bean Cards
     document.getElementById("cardsContainer").innerHTML = filtered.map(b => `
       <div class="bean-card">
         <div class="bean-top">
           <div>
             <h3 class="bean-title">${b.name}</h3>
             <div class="bean-meta">
-              Main: <strong>${b.main}</strong> ${b.sub ? `• Sub/Option: ${b.sub}` : ""} 
-              ${b.updated ? `• อัปเดต ${formatThaiDate(b.updated)}` : ""}
+              Main: <strong>${b.main}</strong> ${b.sub && b.sub !== "-" ? `• Sub: ${b.sub}` : ""}
+              <br>${b.updated && b.updated !== "-" ? `อัปเดต ${formatThaiDate(b.updated)}` : ""}
             </div>
           </div>
-          <span class="badge ${getBadgeClass(b.status)}">${b.status || "ปกติ"}</span>
+          <span class="badge ${getBadgeClass(b.status)}">${b.status || "รอพิจารณา"}</span>
         </div>
 
         <div class="sub-metrics">
@@ -660,22 +696,24 @@
           </div>
         </div>
 
-        <div class="detail-list">
+        <div class="detail-list" style="margin-bottom: 12px;">
           <div class="detail-row"><span class="detail-key">Coverage:</span><span class="detail-val">${b.coverage}</span></div>
           <div class="detail-row"><span class="detail-key">Remark:</span><span class="detail-val">${b.remark}</span></div>
         </div>
 
-        ${b.bigLotReq ? `
+        ${b.bigLotReq && b.bigLotReq !== "-" ? `
           <div class="big-lot-box">
-            <div class="big-lot-title">
-              <span>📦 Big Lot 2027</span>
-              <span class="badge ${getBadgeClass(b.bigLotStatus)}" style="font-size: 0.72rem; padding: 2px 10px;">${b.bigLotStatus}</span>
-            </div>
-            <div class="detail-list">
-              <div class="detail-row"><span class="detail-key">Annual Req.:</span><span class="detail-val">${b.bigLotReq} (Budget: ${b.bigLotBudget})</span></div>
-              ${b.bigLotPlan ? `<div class="detail-row"><span class="detail-key">Order Plan:</span><span class="detail-val">${b.bigLotPlan}</span></div>` : ""}
-              <div class="detail-row"><span class="detail-key">PO Deadline:</span><span class="detail-val"><strong>${b.bigLotDeadline}</strong></span></div>
-              <div class="detail-row"><span class="detail-key">Remark:</span><span class="detail-val">${b.bigLotRemark}</span></div>
+            <div class="big-lot-box-inner">
+              <div class="big-lot-title">
+                <span>📦 Big Lot 2027</span>
+                ${b.bigLotStatus ? `<span class="badge ${getBadgeClass(b.bigLotStatus)}" style="font-size: 0.72rem; padding: 2px 10px;">${b.bigLotStatus}</span>` : ""}
+              </div>
+              <div class="detail-list">
+                <div class="detail-row"><span class="detail-key">Annual Req.:</span><span class="detail-val">${b.bigLotReq} ${b.bigLotBudget && b.bigLotBudget !== "-" ? `(Budget: ${b.bigLotBudget})` : ""}</span></div>
+                ${b.bigLotPlan && b.bigLotPlan !== "-" ? `<div class="detail-row"><span class="detail-key">Order Plan:</span><span class="detail-val">${b.bigLotPlan}</span></div>` : ""}
+                ${b.bigLotDeadline && b.bigLotDeadline !== "-" ? `<div class="detail-row"><span class="detail-key">PO Deadline:</span><span class="detail-val"><strong>${b.bigLotDeadline}</strong></span></div>` : ""}
+                ${b.bigLotRemark && b.bigLotRemark !== "-" ? `<div class="detail-row"><span class="detail-key">Remark:</span><span class="detail-val">${b.bigLotRemark}</span></div>` : ""}
+              </div>
             </div>
           </div>
         ` : ""}
