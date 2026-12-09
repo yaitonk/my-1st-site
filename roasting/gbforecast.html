@@ -3,87 +3,386 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Green Bean Inventory & Forecast</title>
+  <title>Green Bean Inventory & Forecast 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
-      --urgent-bg: #fee2e2; --urgent-text: #991b1b;
-      --normal-bg: #fef3c7; --normal-text: #92400e;
-      --later-bg: #e0f2fe; --later-text: #075985;
+      --hero-bg: #0f172a;
+      --hero-card: #1e293b;
+      --hero-border: #334155;
+      --accent: #f97316;
+      --accent-light: #fb923c;
+      --accent-pill-bg: rgba(249, 115, 22, 0.15);
+      --body-bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
     }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; line-height: 1.5; }
-    .container { max-width: 920px; margin: 0 auto; }
-    
-    /* Header */
-    .header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
-    h1 { margin: 0; font-size: 1.4rem; font-weight: 700; letter-spacing: -0.01em; }
-    .last-sync { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-    /* Blend Ratio Summary Box */
-    .blend-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; margin-bottom: 18px; }
-    .blend-title { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.04em; }
-    .blend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; font-size: 0.88rem; }
-    .blend-item strong { color: var(--text); }
-    .blend-item span { color: var(--muted); }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--body-bg);
+      color: var(--text-main);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Top Nav */
+    .navbar {
+      background: #0b1120;
+      border-bottom: 1px solid var(--hero-border);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      color: #f8fafc;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.85rem;
+    }
+    .nav-links a {
+      color: #94a3b8;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: #ffffff; }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(180deg, #0f172a 0%, #172033 100%);
+      color: #f8fafc;
+      padding: 44px 24px 52px;
+    }
+    .hero-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--accent-pill-bg);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: var(--accent-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero-title {
+      font-size: 2.1rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero-title span { color: var(--accent-light); }
+    .hero-desc {
+      color: #94a3b8;
+      font-size: 0.98rem;
+      max-width: 720px;
+      margin: 0 0 32px;
+    }
+
+    /* 4 KPI Cards in Hero */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .kpi-card {
+      background: var(--hero-card);
+      border: 1px solid var(--hero-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+    .kpi-val {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+    }
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      line-height: 1.4;
+    }
+
+    /* Main Content Canvas */
+    .main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+
+    /* Section Header with Left Orange Accent Bar */
+    .section-header {
+      border-left: 4px solid var(--accent);
+      padding-left: 16px;
+      margin-bottom: 24px;
+    }
+    .section-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: var(--text-main);
+    }
+    .section-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Blend Ratio Cards */
+    .blend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+    .blend-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .blend-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      text-transform: capitalize;
+    }
+    .blend-ratio {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
 
     /* Controls */
-    .controls { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
-    .search-box { flex: 1; min-width: 220px; padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem; background: var(--card); }
-    .btn { padding: 8px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; color: var(--text); cursor: pointer; font-weight: 500; }
-    .btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      padding: 10px 14px;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fff;
+      font-family: inherit;
+    }
+    .btn {
+      padding: 9px 14px;
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      cursor: pointer;
+      font-weight: 500;
+      font-family: inherit;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn.active {
+      background: var(--hero-bg);
+      color: #fff;
+      border-color: var(--hero-bg);
+    }
 
-    /* Bean Cards */
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px; flex-wrap: wrap; }
-    .bean-name { font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 0; }
-    .bean-meta { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
-    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
-    .badge.urgent { background: var(--urgent-bg); color: var(--urgent-text); }
-    .badge.normal { background: var(--normal-bg); color: var(--normal-text); }
-    .badge.later { background: var(--later-bg); color: var(--later-text); }
+    /* Inventory Cards */
+    .bean-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .bean-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-light);
+      flex-wrap: wrap;
+    }
+    .bean-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-main);
+    }
+    .bean-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge.urgent { background: #fee2e2; color: #991b1b; }
+    .badge.normal { background: #fef3c7; color: #92400e; }
+    .badge.later { background: #e0f2fe; color: #075985; }
 
-    /* Key Metrics Row */
-    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; background: #f8fafc; padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; }
-    .metric-label { font-size: 0.75rem; color: var(--muted); }
-    .metric-val { font-size: 0.98rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; margin-top: 2px; }
+    /* Sub-metrics inside card */
+    .sub-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+    .sm-label { font-size: 0.75rem; color: var(--text-muted); }
+    .sm-val { font-size: 1rem; font-weight: 700; color: var(--text-main); font-variant-numeric: tabular-nums; margin-top: 2px; }
 
-    /* Details List */
-    .details { font-size: 0.9rem; display: grid; gap: 6px; }
+    .detail-list { display: grid; gap: 6px; font-size: 0.9rem; }
     .detail-row { display: flex; gap: 8px; }
-    .detail-key { color: var(--muted); min-width: 105px; font-weight: 500; }
-    .detail-val { color: var(--text); flex: 1; }
-    .big-lot { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 0.88rem; }
-    .big-lot-header { font-weight: 600; color: var(--text); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+    .detail-key { color: var(--text-muted); min-width: 105px; font-weight: 500; }
+    .detail-val { color: var(--text-main); flex: 1; }
+
+    .big-lot-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-light);
+      font-size: 0.88rem;
+    }
+    .big-lot-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .hero-title { font-size: 1.6rem; }
+      .nav-links { display: none; }
+    }
   </style>
 </head>
 <body>
 
-<div class="container">
-  <div class="header">
-    <h1>🌱 GB Forecast & Inventory Update</h1>
-    <span class="last-sync" id="lastSyncText"></span>
-  </div>
+  <!-- Top Navigation -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">🌱 Casa Lapin Roastery • GB Inventory</a>
+      <div class="nav-links">
+        <a href="#overview">ภาพรวม & ตัวเลขสำคัญ</a>
+        <a href="#blends">1. สัดส่วน Blend 2027</a>
+        <a href="#inventory">2. สถานะสารกาแฟ & แผนสั่งซื้อ</a>
+      </div>
+    </div>
+  </nav>
 
-  <!-- สัดส่วน Blend ด้านบน -->
-  <div class="blend-box" id="blendContainer"></div>
+  <!-- Dark Hero Section -->
+  <header class="hero" id="overview">
+    <div class="hero-inner">
+      <div class="pill" id="lastSyncPill">อัปเดตล่าสุด: กำลังโหลด...</div>
+      <h1 class="hero-title">Green Bean Inventory & <span>Forecast 2027</span></h1>
+      <p class="hero-desc">
+        รายงานสถานะสารกาแฟคงเหลือ แผนการคั่ว และกำหนดการสั่งซื้อ (Bridge Order & Big Lot) เพื่อบริหารซัพพลายให้ต่อเนื่องและป้องกันภาวะของขาดหน้าโรงคั่ว
+      </p>
 
-  <!-- ช่องค้นหาและตัวกรอง -->
-  <div class="controls">
-    <input type="text" id="searchInput" class="search-box" placeholder="ค้นหาชื่อสารกาแฟ, เบลนด์, ซัพพลายเออร์..." onkeyup="render()">
-    <button class="btn active" onclick="setFilter('all', this)">ทั้งหมด</button>
-    <button class="btn" onclick="setFilter('เร่งด่วน', this)">🔴 เร่งด่วน</button>
-    <button class="btn" onclick="setFilter('ยังไม่รีบมาก', this)">🟡 ยังไม่รีบมาก</button>
-    <button class="btn" id="sortBtn" onclick="toggleSort()">เวลา: ล่าสุดก่อน ↓</button>
-  </div>
+      <!-- 4 KPI Cards -->
+      <div class="kpi-grid" id="kpiGrid"></div>
+    </div>
+  </header>
 
-  <!-- รายการเมล็ดกาแฟ -->
-  <div id="cardsContainer"></div>
-</div>
+  <!-- Main Light Content -->
+  <main class="main">
+    
+    <!-- Section 1: Blend Ratios -->
+    <section id="blends">
+      <div class="section-header">
+        <div class="section-eyebrow">สูตรโครงสร้างหลัก • BLEND RATIO 2027</div>
+        <h2 class="section-title">สัดส่วนสารกาแฟในแต่ละเบลนด์</h2>
+        <p class="section-desc">ข้อมูลอ้างอิงสัดส่วนการใช้สารกาแฟรายตัวสำหรับคำนวณอัตราการเบิกใช้จริงและวันหมดสต็อก (Run-out Date)</p>
+      </div>
+      <div class="blend-grid" id="blendGrid"></div>
+    </section>
+
+    <!-- Section 2: Inventory & Procurement -->
+    <section id="inventory">
+      <div class="section-header">
+        <div class="section-eyebrow">รายการสารกาแฟ • INVENTORY & PROCUREMENT</div>
+        <h2 class="section-title">สถานะสต็อกคงเหลือและแผนการสั่งซื้อ</h2>
+        <p class="section-desc">เรียงลำดับตามวันและเวลาที่อัปเดตล่าสุด สามารถกดกรองตามระดับความเร่งด่วนหรือค้นหาชื่อสารกาแฟได้ทันที</p>
+      </div>
+
+      <div class="controls">
+        <input type="text" id="searchInput" class="search-box" placeholder="ค้นหาชื่อสารกาแฟ, เบลนด์, ซัพพลายเออร์..." onkeyup="render()">
+        <button class="btn active" onclick="setFilter('all', this)">ทั้งหมด</button>
+        <button class="btn" onclick="setFilter('เร่งด่วน', this)">🔴 เร่งด่วน</button>
+        <button class="btn" onclick="setFilter('ยังไม่รีบมาก', this)">🟡 ยังไม่รีบมาก</button>
+        <button class="btn" id="sortBtn" onclick="toggleSort()">เวลา: ล่าสุดก่อน ↓</button>
+      </div>
+
+      <div id="cardsContainer"></div>
+    </section>
+
+  </main>
 
 <script>
   // =========================================================================
   // ✏️ ก๊อปปี้ข้อความจาก Logseq มาวางทับในนี้ได้เลย (ไม่ต้องลบ [[ ]] หรือ == ==)
-  // แนะนำให้เพิ่มบรรทัด "updated: YYYY-MM-DD HH:MM" ใต้ชื่อเมล็ดกาแฟเพื่อเรียงตามเวลาจริง
+  // ใส่บรรทัด "- updated: YYYY-MM-DD HH:MM" ใต้ชื่อเมล็ดกาแฟเพื่อเรียงตามเวลาจริง
   // =========================================================================
   const logseqRawData = `
 - [[gb forecast 2027/casa]]
@@ -142,29 +441,42 @@
     - budget: ==360,000== บาท (600 บาท/kg)
     - remark: pre-buying to secure stock against tight supply and next year's uncertainty. (สั่งซื้อล่วงหน้าเพื่อล็อกของไว้ รองรับสถานการณ์ซัพพลายตึงตัวและความไม่แน่นอนในปีหน้า)
 
- - [[myanmar/catuai/ยาซิน]]
-	- updated:: [[08-12-2026]] 11:00
+- [[myanmar/catuai/ยาซิน]]
+	-
+	  updated:: [[08-12-2026]] 11:00
 	- roasting plan
-		- main:: gentle black (online only)
-		- sub-blend:: เเต่ก่อนจะใช้เพื่อทำ cold brew เเละ หน้าร้าน
+		-
+		  main:: gentle black (online only)
+		  sub-blend:: เเต่ก่อนจะใช้เพื่อทำ cold brew เเละ หน้าร้าน
 	- stock ^^ยังไม่มีนโยบายซื้อเพิ่ม^^ ^^รอสรุป^^
-		- current-stock:: 218 kg
-		- run-out-date:: ใช้จนหมด
-		- order-plan:: รอพิจารณาเรื่องเเผนปีหน้า
-		- coverage:: 3-4 เดือน
-		- budget:: xx
-		- remark:: ยังไม่มี นโยบายใช้เมล็ดนี้ในปีหน้า
+		-
+		  current-stock:: 218 kg
+		  run-out-date:: ใช้จนหมด
+		  order-plan:: รอพิจารณาเรื่องเเผนปีหน้า
+		  coverage:: 3-4 เดือน
+		  budget:: xx
+		  remark:: ยังไม่มี นโยบายใช้เมล็ดนี้ในปีหน้า
+	- big lot 2027
+		-
+		  annaul-req.::
+		  budget::
+		  remark::
+		  po-deadline::
+
   `;
 
   let currentFilter = "all";
   let isNewestFirst = true;
 
-  // ล้างสัญลักษณ์ Logseq ([[ ]], == ==)
   function cleanText(str) {
     return str.replace(/\[\[|\]\]|==/g, "").trim();
   }
 
-  // แปลงข้อมูล Logseq เป็น Object
+  function extractNumber(str) {
+    const match = str.replace(/,/g, "").match(/(\d+(\.\d+)?)/);
+    return match ? parseFloat(match[1]) : 0;
+  }
+
   function parseLogseq(raw) {
     const blocks = raw.trim().split(/\n(?=- \[\[)/);
     const blends = [];
@@ -232,7 +544,7 @@
     if (!dateStr) return "-";
     const d = new Date(dateStr.replace(" ", "T"));
     if (isNaN(d)) return dateStr;
-    return d.toLocaleDateString("th-TH", { day: "numeric", month: "short" }) + " " +
+    return d.toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "2-digit" }) + " • " +
            d.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" }) + " น.";
   }
 
@@ -252,20 +564,53 @@
   }
 
   function render() {
-    // Render Blends
-    document.getElementById("blendContainer").innerHTML = `
-      <div class="blend-title">Blend Formula Ratio (2027 Forecast)</div>
-      <div class="blend-grid">
-        ${parsedData.blends.map(b => {
-          const parts = b.split(" ");
-          return `<div class="blend-item"><strong>${parts[0]}</strong> <span>${parts.slice(1).join(" ")}</span></div>`;
-        }).join("")}
+    const beans = parsedData.beans;
+
+    // คำนวณ KPI 4 กล่องบน Hero Section อัตโนมัติ
+    const urgentBeans = beans.filter(b => b.status.includes("เร่งด่วน"));
+    const totalStockKg = beans.reduce((sum, b) => sum + extractNumber(b.stock), 0);
+    const urgentBudget = urgentBeans.reduce((sum, b) => sum + extractNumber(b.budget), 0);
+    const lowestBean = [...beans].sort((a, b) => extractNumber(a.stock) - extractNumber(b.stock))[0];
+
+    document.getElementById("kpiGrid").innerHTML = `
+      <div class="kpi-card">
+        <div class="kpi-top"><span>URGENT ITEMS</span><span>🔴</span></div>
+        <div class="kpi-val">${urgentBeans.length} / ${beans.length} รายการ</div>
+        <div class="kpi-sub">รายการที่ต้องสั่งซื้อเร่งด่วน (Bridge Order) เพื่อป้องกันของขาด</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top"><span>TOTAL CURRENT STOCK</span><span>📦</span></div>
+        <div class="kpi-val">${totalStockKg.toLocaleString()} kg</div>
+        <div class="kpi-sub">ปริมาณสารกาแฟคงเหลือรวมทุกตัวในคลัง ณ ปัจจุบัน</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top"><span>URGENT ORDER BUDGET</span><span>💰</span></div>
+        <div class="kpi-val">฿${urgentBudget.toLocaleString()}</div>
+        <div class="kpi-sub">งบประมาณรวมสำหรับรอบสั่งซื้อเชื่อมช่วง (Bridge Order)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top"><span>CRITICAL LOW STOCK</span><span>⚡</span></div>
+        <div class="kpi-val">${lowestBean ? lowestBean.stock : "-"}</div>
+        <div class="kpi-sub">${lowestBean ? `${lowestBean.name} (หมด ${lowestBean.runOut})` : "-"}</div>
       </div>
     `;
 
+    // Render Blend Cards
+    document.getElementById("blendGrid").innerHTML = parsedData.blends.map(b => {
+      const match = b.match(/^([^\d]+)(.*)$/);
+      const title = match ? match[1].trim() : b;
+      const ratio = match ? match[2].trim() : "";
+      return `
+        <div class="blend-card">
+          <div class="blend-name">${title}</div>
+          <div class="blend-ratio">${ratio}</div>
+        </div>
+      `;
+    }).join("");
+
     // Filter & Sort Beans
     const q = document.getElementById("searchInput").value.toLowerCase();
-    const filtered = parsedData.beans
+    const filtered = beans
       .filter(b => currentFilter === "all" || b.status.includes(currentFilter))
       .filter(b => JSON.stringify(b).toLowerCase().includes(q))
       .sort((a, b) => {
@@ -274,20 +619,20 @@
         return isNewestFirst ? tB - tA : tA - tB;
       });
 
-    // Latest Timestamp
-    const latestBean = [...parsedData.beans].sort((a, b) => 
+    // Update Hero Pill Timestamp
+    const latestBean = [...beans].sort((a, b) => 
       (new Date(b.updated.replace(" ", "T")).getTime() || 0) - (new Date(a.updated.replace(" ", "T")).getTime() || 0)
     )[0];
     if (latestBean && latestBean.updated) {
-      document.getElementById("lastSyncText").textContent = "อัปเดตล่าสุด: " + formatThaiDate(latestBean.updated);
+      document.getElementById("lastSyncPill").textContent = "อัปเดตข้อมูลล่าสุด • " + formatThaiDate(latestBean.updated);
     }
 
-    // Render Cards
+    // Render Bean Cards
     document.getElementById("cardsContainer").innerHTML = filtered.map(b => `
-      <div class="card">
-        <div class="card-top">
+      <div class="bean-card">
+        <div class="bean-top">
           <div>
-            <h2 class="bean-name">${b.name}</h2>
+            <h3 class="bean-title">${b.name}</h3>
             <div class="bean-meta">
               Main: <strong>${b.main}</strong> ${b.sub ? `• Sub/Option: ${b.sub}` : ""} 
               ${b.updated ? `• อัปเดต ${formatThaiDate(b.updated)}` : ""}
@@ -296,37 +641,37 @@
           <span class="badge ${getBadgeClass(b.status)}">${b.status || "ปกติ"}</span>
         </div>
 
-        <div class="metrics">
+        <div class="sub-metrics">
           <div>
-            <div class="metric-label">Current Stock</div>
-            <div class="metric-val">${b.stock}</div>
+            <div class="sm-label">Current Stock</div>
+            <div class="sm-val">${b.stock}</div>
           </div>
           <div>
-            <div class="metric-label">Run-out Date</div>
-            <div class="metric-val">${b.runOut}</div>
+            <div class="sm-label">Run-out Date</div>
+            <div class="sm-val">${b.runOut}</div>
           </div>
           <div>
-            <div class="metric-label">Order Plan</div>
-            <div class="metric-val">${b.orderPlan}</div>
+            <div class="sm-label">Order Plan</div>
+            <div class="sm-val">${b.orderPlan}</div>
           </div>
           <div>
-            <div class="metric-label">Budget</div>
-            <div class="metric-val">${b.budget}</div>
+            <div class="sm-label">Budget</div>
+            <div class="sm-val">${b.budget}</div>
           </div>
         </div>
 
-        <div class="details">
+        <div class="detail-list">
           <div class="detail-row"><span class="detail-key">Coverage:</span><span class="detail-val">${b.coverage}</span></div>
           <div class="detail-row"><span class="detail-key">Remark:</span><span class="detail-val">${b.remark}</span></div>
         </div>
 
         ${b.bigLotReq ? `
-          <div class="big-lot">
-            <div class="big-lot-header">
+          <div class="big-lot-box">
+            <div class="big-lot-title">
               <span>📦 Big Lot 2027</span>
-              <span class="badge ${getBadgeClass(b.bigLotStatus)}" style="font-size: 0.72rem; padding: 2px 8px;">${b.bigLotStatus}</span>
+              <span class="badge ${getBadgeClass(b.bigLotStatus)}" style="font-size: 0.72rem; padding: 2px 10px;">${b.bigLotStatus}</span>
             </div>
-            <div class="details">
+            <div class="detail-list">
               <div class="detail-row"><span class="detail-key">Annual Req.:</span><span class="detail-val">${b.bigLotReq} (Budget: ${b.bigLotBudget})</span></div>
               ${b.bigLotPlan ? `<div class="detail-row"><span class="detail-key">Order Plan:</span><span class="detail-val">${b.bigLotPlan}</span></div>` : ""}
               <div class="detail-row"><span class="detail-key">PO Deadline:</span><span class="detail-val"><strong>${b.bigLotDeadline}</strong></span></div>
