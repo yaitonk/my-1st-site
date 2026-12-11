@@ -936,6 +936,7 @@
       <div class="controls">
         <input type="text" id="searchInput" class="search-box" placeholder="ค้นหารหัส CBN, ชื่อสารกาแฟ, ซัพพลายเออร์..." onkeyup="render()">
         <button class="btn active" id="allInStockBtn" onclick="setFilter('all', this)">ทั้งหมด (มีสต็อก)</button>
+        <button class="btn" id="forecastBtn" onclick="setFilter('forecast', this)">📅 มี Forecast</button>
         <button class="btn" onclick="setFilter('เร่งด่วน', this)">🔴 เร่งด่วน</button>
         <button class="btn" onclick="setFilter('ยังไม่รีบมาก', this)">🟡 ยังไม่รีบมาก</button>
         <button class="btn btn-archived" id="archivedBtn" onclick="setFilter('archived', this)">📦 Archived (0 g)</button>
@@ -1803,6 +1804,10 @@
     return "ส่วนผสมในสูตร";
   }
 
+  function hasForecast(bean) {
+    return Boolean(bean.bigLotReq && bean.bigLotReq !== "-");
+  }
+
   function parseLogseq(raw) {
     const blocks = raw.trim().split(/\n(?=-\s*\[\[)/);
     const blends = [];
@@ -1969,8 +1974,9 @@
     const beans = parsedData.beans;
     const activeBlend = selectedBlendIdx !== null ? parsedData.blends[selectedBlendIdx] : null;
 
-    // แยกเมล็ดที่มีสต็อก (> 0 g) ออกจากเมล็ดที่หมดสต็อก (0 g -> Archived)
+    // แยกเมล็ดที่มีสต็อก (> 0 g), มี Forecast และเมล็ดที่หมดสต็อก (0 g -> Archived)
     const inStockBeans = beans.filter(b => extractNumber(b.current.stock) > 0);
+    const forecastBeans = beans.filter(b => hasForecast(b));
     const archivedBeans = beans.filter(b => extractNumber(b.current.stock) === 0);
 
     const urgentInStockBeans = inStockBeans.filter(b => b.current.status.includes("เร่งด่วน"));
@@ -1983,6 +1989,7 @@
     document.getElementById("inventoryEyebrow").textContent =
       `รายการสารกาแฟ • ACTIVE (${inStockBeans.length}) / ARCHIVED (${archivedBeans.length})`;
     document.getElementById("allInStockBtn").textContent = `ทั้งหมด (${inStockBeans.length})`;
+    document.getElementById("forecastBtn").textContent = `📅 มี Forecast (${forecastBeans.length})`;
     document.getElementById("archivedBtn").textContent = `📦 Archived (${archivedBeans.length})`;
 
     document.getElementById("kpiGrid").innerHTML = `
@@ -2038,11 +2045,13 @@
 
     const q = document.getElementById("searchInput").value.toLowerCase();
     const isArchivedView = currentFilter === "archived";
+    const isForecastView = currentFilter === "forecast";
 
     const filtered = beans
       .filter(b => {
         const stockNum = extractNumber(b.current.stock);
         if (isArchivedView) return stockNum === 0;
+        if (isForecastView) return hasForecast(b);
         if (stockNum <= 0) return false;
         if (currentFilter === "all") return true;
         return b.current.status.includes(currentFilter);
@@ -2116,7 +2125,7 @@
           ${renderStepBar(cur, "Order Progress (รอบปัจจุบัน)")}
 
           <!-- กล่อง Forecast Big Lot 2027-2028 (กดย่อ/ขยายได้) -->
-          ${b.bigLotReq && b.bigLotReq !== "-" ? `
+          ${hasForecast(b) ? `
             <details class="collapsible-details">
               <summary class="collapsible-summary">
                 <span class="summary-left">
