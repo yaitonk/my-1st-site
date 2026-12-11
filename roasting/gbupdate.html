@@ -52,6 +52,12 @@
       --later-sub-border: #bae6fd;
       --later-text: #0369a1;
 
+      /* Archived Card Tints */
+      --archived-top-color: #64748b;
+      --archived-sub-bg: #f1f5f9;
+      --archived-sub-border: #cbd5e1;
+      --archived-text: #475569;
+
       /* Badges */
       --badge-urgent-bg: #ef4444;
       --badge-urgent-text: #ffffff;
@@ -64,6 +70,9 @@
       --badge-done-bg: #dcfce7;
       --badge-done-text: #166534;
       --badge-done-border: #bbf7d0;
+      --badge-archived-bg: #e2e8f0;
+      --badge-archived-text: #334155;
+      --badge-archived-border: #cbd5e1;
 
       /* Stepper */
       --step-idle-bg: #f1f5f9;
@@ -103,6 +112,11 @@
       --later-sub-border: rgba(14, 165, 233, 0.3);
       --later-text: #7dd3fc;
 
+      --archived-top-color: #475569;
+      --archived-sub-bg: rgba(100, 116, 139, 0.12);
+      --archived-sub-border: rgba(100, 116, 139, 0.3);
+      --archived-text: #94a3b8;
+
       --badge-normal-bg: rgba(245, 158, 11, 0.18);
       --badge-normal-text: #fcd34d;
       --badge-normal-border: rgba(245, 158, 11, 0.35);
@@ -114,6 +128,10 @@
       --badge-done-bg: rgba(16, 185, 129, 0.18);
       --badge-done-text: #6ee7b7;
       --badge-done-border: rgba(16, 185, 129, 0.35);
+
+      --badge-archived-bg: rgba(100, 116, 139, 0.22);
+      --badge-archived-text: #cbd5e1;
+      --badge-archived-border: rgba(100, 116, 139, 0.4);
 
       --step-idle-bg: #0f172a;
       --step-idle-text: #64748b;
@@ -164,6 +182,11 @@
       --later-sub-border: #666666;
       --later-text: #111111;
 
+      --archived-top-color: #777777;
+      --archived-sub-bg: #efece3;
+      --archived-sub-border: #777777;
+      --archived-text: #333333;
+
       --badge-urgent-bg: #111111;
       --badge-urgent-text: #fbfaf6;
       --badge-normal-bg: #e6e2d6;
@@ -175,6 +198,9 @@
       --badge-done-bg: #e6e2d6;
       --badge-done-text: #111111;
       --badge-done-border: #111111;
+      --badge-archived-bg: #efece3;
+      --badge-archived-text: #333333;
+      --badge-archived-border: #666666;
 
       --step-idle-bg: #fbfaf6;
       --step-idle-text: #555555;
@@ -524,6 +550,7 @@
       gap: 10px;
       margin-bottom: 22px;
       flex-wrap: wrap;
+      align-items: center;
     }
     .search-box {
       flex: 1;
@@ -556,6 +583,20 @@
       color: #ffffff;
       border-color: var(--accent);
       font-weight: 600;
+    }
+    .btn.btn-archived {
+      border-style: dashed;
+    }
+    .btn.btn-archived.active {
+      background: #475569;
+      border-color: #475569;
+      border-style: solid;
+      color: #ffffff;
+    }
+    [data-theme="eink"] .btn.btn-archived.active {
+      background: #111111;
+      border-color: #111111;
+      color: #fbfaf6;
     }
 
     /* =========================================
@@ -620,6 +661,16 @@
     }
     .bean-card.card-later .highlight-metric { color: var(--later-text); }
 
+    .bean-card.card-archived {
+      border-top-color: var(--archived-top-color);
+      opacity: 0.92;
+    }
+    .bean-card.card-archived .sub-metrics {
+      background: var(--archived-sub-bg);
+      border-color: var(--archived-sub-border);
+    }
+    .bean-card.card-archived .highlight-metric { color: var(--archived-text); }
+
     /* Ratio Tag when Blend is Selected */
     .blend-ratio-tag {
       display: inline-block;
@@ -673,6 +724,7 @@
     .badge.normal { background: var(--badge-normal-bg); color: var(--badge-normal-text); border: 1px solid var(--badge-normal-border); }
     .badge.later { background: var(--badge-later-bg); color: var(--badge-later-text); border: 1px solid var(--badge-later-border); }
     .badge.done { background: var(--badge-done-bg); color: var(--badge-done-text); border: 1px solid var(--badge-done-border); }
+    .badge.archived { background: var(--badge-archived-bg); color: var(--badge-archived-text); border: 1px solid var(--badge-archived-border); }
 
     .sub-metrics {
       display: grid;
@@ -762,7 +814,7 @@
       border-style: solid;
     }
 
-    /* กล่องพับเก็บได้ (ใช้ร่วมกันทั้ง Forecast Big Lot 2027-2028 และ ประวัติย้อนหลัง) */
+    /* กล่องพับเก็บได้ */
     .collapsible-details {
       margin-top: 12px;
       border-top: 1px dashed var(--border-light);
@@ -873,9 +925,9 @@
     <!-- Section 2: Inventory & Procurement -->
     <section id="inventory">
       <div class="section-header">
-        <div class="section-eyebrow">รายการสารกาแฟ • INVENTORY & PROCUREMENT (39 รายการ)</div>
+        <div class="section-eyebrow" id="inventoryEyebrow">รายการสารกาแฟ • INVENTORY & PROCUREMENT</div>
         <h2 class="section-title">สถานะสต็อกคงเหลือและแผนการสั่งซื้อ</h2>
-        <p class="section-desc">แสดงผลแถวละ 3 รายการ เรียงตามเวลาอัปเดตล่าสุด สามารถคลิกที่แถบ Forecast Big Lot 2027-2028 หรือ ประวัติ เพื่อเปิด/ย่อรายละเอียด</p>
+        <p class="section-desc">หน้าหลักแสดงเฉพาะรายการที่ยังมีสต็อกคงเหลือ (> 0 g) ส่วนเมล็ดที่ใช้หมดแล้วสามารถกดดูได้ที่ปุ่ม Archived</p>
       </div>
 
       <!-- Active Blend Filter Indicator -->
@@ -883,9 +935,10 @@
 
       <div class="controls">
         <input type="text" id="searchInput" class="search-box" placeholder="ค้นหารหัส CBN, ชื่อสารกาแฟ, ซัพพลายเออร์..." onkeyup="render()">
-        <button class="btn active" onclick="setFilter('all', this)">ทั้งหมด</button>
+        <button class="btn active" id="allInStockBtn" onclick="setFilter('all', this)">ทั้งหมด (มีสต็อก)</button>
         <button class="btn" onclick="setFilter('เร่งด่วน', this)">🔴 เร่งด่วน</button>
         <button class="btn" onclick="setFilter('ยังไม่รีบมาก', this)">🟡 ยังไม่รีบมาก</button>
+        <button class="btn btn-archived" id="archivedBtn" onclick="setFilter('archived', this)">📦 Archived (0 g)</button>
         <button class="btn" id="sortBtn" onclick="toggleSort()">เวลา: ล่าสุดก่อน ↓</button>
       </div>
 
@@ -1916,18 +1969,27 @@
     const beans = parsedData.beans;
     const activeBlend = selectedBlendIdx !== null ? parsedData.blends[selectedBlendIdx] : null;
 
-    const urgentBeans = beans.filter(b => b.current.status.includes("เร่งด่วน"));
-    const totalStockG = beans.reduce((sum, b) => sum + extractNumber(b.current.stock), 0);
-    const urgentBudget = urgentBeans.reduce((sum, b) => sum + extractNumber(b.current.budget), 0);
+    // แยกเมล็ดที่มีสต็อก (> 0 g) ออกจากเมล็ดที่หมดสต็อก (0 g -> Archived)
     const inStockBeans = beans.filter(b => extractNumber(b.current.stock) > 0);
+    const archivedBeans = beans.filter(b => extractNumber(b.current.stock) === 0);
+
+    const urgentInStockBeans = inStockBeans.filter(b => b.current.status.includes("เร่งด่วน"));
+    const totalStockG = inStockBeans.reduce((sum, b) => sum + extractNumber(b.current.stock), 0);
+    const urgentBudget = urgentInStockBeans.reduce((sum, b) => sum + extractNumber(b.current.budget), 0);
     const lowestBean = [...inStockBeans].sort((a, b) => extractNumber(a.current.stock) - extractNumber(b.current.stock))[0];
     const lowestKg = lowestBean ? (extractNumber(lowestBean.current.stock) / 1000).toLocaleString(undefined, { maximumFractionDigits: 3 }) : "0";
 
+    // อัปเดตตัวเลขกำกับบนปุ่มและหัวข้อ
+    document.getElementById("inventoryEyebrow").textContent =
+      `รายการสารกาแฟ • ACTIVE (${inStockBeans.length}) / ARCHIVED (${archivedBeans.length})`;
+    document.getElementById("allInStockBtn").textContent = `ทั้งหมด (${inStockBeans.length})`;
+    document.getElementById("archivedBtn").textContent = `📦 Archived (${archivedBeans.length})`;
+
     document.getElementById("kpiGrid").innerHTML = `
-      <div class="kpi-card ${urgentBeans.length > 0 ? "kpi-urgent" : ""}">
-        <div class="kpi-top"><span>URGENT ITEMS</span><span>${urgentBeans.length > 0 ? "🔴" : "🟢"}</span></div>
-        <div class="kpi-val">${urgentBeans.length} / ${beans.length} รายการ</div>
-        <div class="kpi-sub">รายการที่สต็อกหมดหรือต้องสั่งซื้อเร่งด่วน</div>
+      <div class="kpi-card ${urgentInStockBeans.length > 0 ? "kpi-urgent" : ""}">
+        <div class="kpi-top"><span>URGENT (IN-STOCK)</span><span>${urgentInStockBeans.length > 0 ? "🔴" : "🟢"}</span></div>
+        <div class="kpi-val">${urgentInStockBeans.length} / ${inStockBeans.length} รายการ</div>
+        <div class="kpi-sub">รายการที่มีสต็อกอยู่และต้องสั่งซื้อเร่งด่วน</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-top"><span>TOTAL CURRENT STOCK</span><span>📦</span></div>
@@ -1975,13 +2037,21 @@
     }
 
     const q = document.getElementById("searchInput").value.toLowerCase();
+    const isArchivedView = currentFilter === "archived";
+
     const filtered = beans
+      .filter(b => {
+        const stockNum = extractNumber(b.current.stock);
+        if (isArchivedView) return stockNum === 0;
+        if (stockNum <= 0) return false;
+        if (currentFilter === "all") return true;
+        return b.current.status.includes(currentFilter);
+      })
       .filter(b => {
         if (!activeBlend) return true;
         const planText = `${b.main} ${b.sub}`.toLowerCase();
         return activeBlend.keywords.some(kw => planText.includes(kw));
       })
-      .filter(b => currentFilter === "all" || b.current.status.includes(currentFilter))
       .filter(b => JSON.stringify(b).toLowerCase().includes(q))
       .sort((a, b) => {
         const tA = parseDateObj(a.updated)?.getTime() || 0;
@@ -1998,7 +2068,9 @@
 
     document.getElementById("cardsContainer").innerHTML = filtered.map(b => {
       const cur = b.current;
-      const statusType = getStatusType(cur.status);
+      const isZeroStock = extractNumber(cur.stock) === 0;
+      const statusType = isZeroStock ? "archived" : getStatusType(cur.status);
+      const badgeLabel = isZeroStock ? "Archived • 0 g" : (cur.status || "รอพิจารณา");
       const ratioTag = activeBlend ? getBeanRatioInBlend(b, activeBlend) : "";
 
       return `
@@ -2013,7 +2085,7 @@
                 <br>${b.updated && b.updated !== "-" ? `อัปเดต ${formatThaiDate(b.updated)}` : ""}
               </div>
             </div>
-            <span class="badge ${statusType}">${cur.status || "รอพิจารณา"}</span>
+            <span class="badge ${statusType}">${badgeLabel}</span>
           </div>
 
           <div class="sub-metrics">
