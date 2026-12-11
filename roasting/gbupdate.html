@@ -685,7 +685,7 @@
       margin-bottom: 12px;
     }
     .sm-label { font-size: 0.7rem; color: var(--text-muted); font-weight: 500; }
-    .sm-val { font-size: 0.88rem; font-weight: 700; color: var(--text-main); font-variant-numeric: tabular-nums; margin-top: 1px; line-height: 1.25; }
+    .sm-val { font-size: 0.88rem; font-weight: 700; color: var(--text-main); font-variant-numeric: tabular-nums; margin-top: 1px; line-height: 1.3; }
     .sm-sub-unit {
       display: block;
       font-size: 0.74rem;
@@ -696,7 +696,7 @@
 
     .detail-list { display: grid; gap: 5px; font-size: 0.82rem; margin-bottom: 12px; }
     .detail-row { display: flex; gap: 6px; }
-    .detail-key { color: var(--text-muted); min-width: 78px; font-weight: 500; flex-shrink: 0; }
+    .detail-key { color: var(--text-muted); min-width: 82px; font-weight: 500; flex-shrink: 0; }
     .detail-val { color: var(--text-main); flex: 1; word-break: break-word; }
 
     /* Progress Stepper */
@@ -762,7 +762,7 @@
       border-style: solid;
     }
 
-    /* กล่อง Big Lot 2027 */
+    /* กล่อง Forecast Big Lot 2027-2028 */
     .big-lot-box {
       margin-top: 12px;
       padding-top: 10px;
@@ -772,14 +772,15 @@
     .big-lot-box-inner {
       background: var(--sub-bg);
       border: 1px solid var(--border-light);
-      padding: 9px 11px;
+      padding: 10px 12px;
       border-radius: 8px;
     }
     .big-lot-title {
       font-weight: 700;
-      margin-bottom: 5px;
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 6px;
       color: var(--text-main);
     }
@@ -809,11 +810,11 @@
     .history-summary:hover { color: var(--text-main); }
     .history-body {
       margin-top: 8px;
-      padding: 10px;
+      padding: 10px 12px;
       background: var(--sub-bg);
       border: 1px solid var(--border-light);
       border-radius: 8px;
-      opacity: 0.92;
+      opacity: 0.95;
     }
     [data-theme="eink"] .history-body { opacity: 1; }
 
@@ -855,7 +856,7 @@
       <div class="pill" id="lastSyncPill">อัปเดตล่าสุด: กำลังโหลด...</div>
       <h1 class="hero-title">Green Beans Stock Update & <span>Forecast 2027</span></h1>
       <p class="hero-desc">
-        รายงานสถานะสารกาแฟคงเหลือ แผนการคั่ว และกำหนดการสั่งซื้อ (Bridge Order & Big Lot) สามารถคลิกที่ชื่อ Blend ด้านล่างเพื่อกรองดูเฉพาะเมล็ดส่วนผสมตามสัดส่วน % ได้ทันที
+        รายงานสถานะสารกาแฟคงเหลือ แผนการคั่ว และกำหนดการสั่งซื้อ (Bridge Order & Forecast Big Lot 2027-2028) สามารถคลิกที่ชื่อ Blend ด้านล่างเพื่อกรองดูเฉพาะเมล็ดส่วนผสมตามสัดส่วน % ได้ทันที
       </p>
 
       <!-- 4 KPI Cards -->
@@ -881,7 +882,7 @@
       <div class="section-header">
         <div class="section-eyebrow">รายการสารกาแฟ • INVENTORY & PROCUREMENT (39 รายการ)</div>
         <h2 class="section-title">สถานะสต็อกคงเหลือและแผนการสั่งซื้อ</h2>
-        <p class="section-desc">แสดงผลแถวละ 3 รายการ เรียงตามเวลาอัปเดตล่าสุด พร้อมแสดงหน่วยกิโลกรัม (kg) กำกับในช่อง Current Stock</p>
+        <p class="section-desc">แสดงผลแถวละ 3 รายการ เรียงตามเวลาอัปเดตล่าสุด พร้อมข้อมูล Forecast Big Lot 2027-2028 และประวัติ Bridge Order</p>
       </div>
 
       <!-- Active Blend Filter Indicator -->
@@ -902,7 +903,7 @@
 
 <script>
   // =========================================================================
-  // ✏️ ก๊อปปี้ข้อความจาก Logseq มาวางทับในนี้ได้เลย (ครบทั้ง 39 รายการ หน่วยกรัม)
+  // ✏️ ก๊อปปี้ข้อความจาก Logseq มาวางทับในนี้ได้เลย (ครบทั้ง 39 รายการ)
   // =========================================================================
   const logseqRawData = `
 - [[gb forecast 2027/casa]]
@@ -911,56 +912,73 @@
   - [[amber]] / thai 25% / lao 25% / vietnam 50%
   - [[brownie]] [[moo moo]] / brazil 30% / lao 70%
 
-- [[CBN0040298 / Big Black Box / CSLP / Green Beans Brazil Santos Natural Fine Cup 1000g]]
-  - updated:: [[11-12-2026]] 12:05
-  - roasting plan
-    - main:: [[supreme]]
-    - sub-blend:: [[brownie]], [[moo moo]]
-  - stock ==ยังไม่รีบมาก==
-    - current-stock:: 600,000 g
-    - run-out-date:: -
-    - order-plan:: -
-    - coverage:: -
-    - budget:: -
-    - remark:: HQ: 600,000 g
-    - step:: 0
-    - pr-date::
-    - po-date::
-    - stock-date::
-
-- [[CBN0040141 / BBB / HQ / Green Beans Brazil Cerrado NY2/3 FC Natural]]
-  - updated:: [[11-12-2026]] 12:00
-  - roasting plan
-    - main:: [[supreme]]
-    - sub-blend:: [[brownie]], [[moo moo]]
-  - stock ==เร่งด่วน==
-    - current-stock:: 13,180 g
-    - run-out-date:: -
-    - order-plan:: -
-    - coverage:: 57.55 เดือน (230.22 อาทิตย์)
-    - budget:: -
-    - remark:: อัตราใช้ 229 g/เดือน (57.25 g/week) | สารขาดที่ต้องมี/เดือน: 12,951.00 g
-    - step:: 0
-    - pr-date::
-    - po-date::
-    - stock-date::
-
 - [[CBN0040295 / Big Black Box / CSLP / Green Beans Thai Chiang Rai Huai Chomphu 1000g]]
   - updated:: [[11-12-2026]] 12:00
   - roasting plan
-    - main:: [[supreme]]
+    - main:: [[supreme]]/thai
     - sub-blend:: [[bon bon]], [[amber]]
   - stock ==ยังไม่รีบมาก==
     - current-stock:: 1,711,897 g
-    - run-out-date:: -
-    - order-plan:: -
-    - coverage:: -
+    - run-out-date:: 31-03-2027
+    - order-plan:: ใช้สต็อกใหม่ (รวมล็อต Bridge Order 1,000 kg ที่รับเข้าเมื่อ 09-12-2026 แล้ว)
+    - coverage:: 11-12-2026 - 31-03-2027
     - budget:: -
-    - remark:: RD: 11,897 g / HQ: 1,700,000 g
+    - remark:: รับของเข้าคลังครบแล้ว เตรียมเข้าสู่รอบสั่งซื้อ Big Lot 2027 ต่อไป (RD: 11,897 g / HQ: 1,700,000 g)
     - step:: 0
-    - pr-date::
-    - po-date::
-    - stock-date::
+    - pr-date:: -
+    - po-date:: -
+    - stock-date:: -
+  - forecast big lot 2027-2028 ==สั่งทีหลังได้==
+    - annual-req:: 5,500 kg (1 เมษายน 2027 - 31 มีนาคม 2028)
+    - budget:: 1,650,000 บาท (300 บาท/kg)
+    - order-plan:: อาจจะซอยสั่ง สองรอบได้
+    - po-deadline:: 01-03-2027
+    - remark:: in progress กำลังดำเนินการวางแผนการจัดซื้ออยู่ ยังไม่แล้วเสร็จ (รอคอนเฟิร์มจำนวนกับซัพ 2 เจ้า)
+  - stock (history - bridge order) ==เสร็จสิ้น==
+    - current-stock:: 1,000 kg (ยอดก่อนรับเข้า)
+    - run-out-date:: 31-01-2027
+    - order-plan:: สั่งเพิ่มอีก 1,000 kg จาก BBB เจ้าเดิม
+    - coverage:: 01-02-2027 - 31-03-2027
+    - budget:: 290,000 บาท (290 บาท/kg)
+    - remark:: bridge order to prevent stockout while awaiting the bulk shipment. (รับเข้า stock เรียบร้อยแล้ว)
+    - step:: 3
+    - pr-date:: 02-12-2026
+    - po-date:: 04-12-2026
+    - stock-date:: 09-12-2026
+
+- [[CBN0040298 / Big Black Box / CSLP / Green Beans Brazil Santos Natural Fine Cup 1000g]]
+  - updated:: [[11-12-2026]] 12:05
+  - roasting plan
+    - main:: [[brownie]], [[moo moo]]
+    - sub-blend:: [[supreme]]
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 600,000 g
+    - run-out-date:: 15-03-2027
+    - order-plan:: ใช้สต็อกใหม่ (รวมล็อต Bridge Order 600 kg ที่รับเข้าเมื่อ 09-12-2026 แล้ว)
+    - coverage:: 11-12-2026 - 15-03-2027
+    - budget:: -
+    - remark:: รับของเข้าคลังครบแล้ว เตรียมเข้าสู่รอบสั่งซื้อ Big Lot 2027 ต่อไป (HQ: 600,000 g)
+    - step:: 0
+    - pr-date:: -
+    - po-date:: -
+    - stock-date:: -
+  - forecast big lot 2027-2028 ==ยังไม่รีบมาก==
+    - annual-req:: 2,400 kg (1 เมษายน 2027 - 31 มีนาคม 2028)
+    - budget:: 960,000 บาท (400 บาท/kg)
+    - order-plan:: -
+    - po-deadline:: 15-02-2027
+    - remark:: in progress กำลังดำเนินการวางแผนการจัดซื้ออยู่ ยังไม่แล้วเสร็จ (ซัพไม่มีของตอนนี้)
+  - stock (history - bridge order) ==เสร็จสิ้น==
+    - current-stock:: 30 kg (ยอดก่อนรับเข้า)
+    - run-out-date:: 11-12-2026
+    - order-plan:: สั่งเพิ่มอีก 600 kg จาก BBB เจ้าเดิม
+    - coverage:: 12-06-2027 - 15-03-2027
+    - budget:: 228,000 บาท (380 บาท/kg)
+    - remark:: bridge order to prevent stockout while awaiting the bulk shipment. (รับเข้า stock เรียบร้อยแล้ว)
+    - step:: 3
+    - pr-date:: 01-12-2026
+    - po-date:: 03-12-2026
+    - stock-date:: 09-12-2026
 
 - [[CBN0040273 / Yaluan / CSLP / GREEN ETH Yirgacheffe Washed 1000g]]
   - updated:: [[11-12-2026]] 12:00
@@ -974,6 +992,23 @@
     - coverage:: -
     - budget:: -
     - remark:: RD: 17,926 g / HQ: 780,000 g
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
+- [[CBN0040141 / BBB / HQ / Green Beans Brazil Cerrado NY2/3 FC Natural]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: -
+    - sub-blend:: [[brownie]], [[moo moo]]
+  - stock ==เร่งด่วน==
+    - current-stock:: 13,180 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: 57.55 เดือน (230.22 อาทิตย์)
+    - budget:: -
+    - remark:: อัตราใช้ 229 g/เดือน (57.25 g/week) | สารขาดที่ต้องมี/เดือน: 12,951.00 g
     - step:: 0
     - pr-date::
     - po-date::
@@ -1748,6 +1783,7 @@
         name: title, updated: "", main: "", sub: "",
         current: createEmptyStockObj(),
         histories: [],
+        bigLotTitle: "Forecast Big Lot 2027-2028",
         bigLotStatus: "", bigLotReq: "", bigLotBudget: "", bigLotPlan: "", bigLotRemark: "", bigLotDeadline: ""
       };
 
@@ -1772,9 +1808,9 @@
         } else if (/^stock/i.test(line)) {
           section = "stock";
           item.current.status = line.replace(/^stock/i, "").trim();
-        } else if (/^big lot/i.test(line)) {
+        } else if (/^(forecast\s*)?big lot/i.test(line)) {
           section = "biglot";
-          item.bigLotStatus = line.replace(/^big lot \d*/i, "").trim();
+          item.bigLotStatus = line.replace(/^(forecast\s*)?big lot[\s\d-]*/i, "").trim();
         } else if (section === "roast") {
           if (/^main::?/i.test(line)) item.main = getVal(/^main::?/i);
           if (/^(sub-blend|option)::?:?/i.test(line)) item.sub = getVal(/^(sub-blend|option)::?:?/i);
@@ -2012,17 +2048,17 @@
           </div>
 
           <!-- แถบ Progress 3 ขั้นตอนสำหรับรอบปัจจุบัน -->
-          ${renderStepBar(cur, "Order Progress")}
+          ${renderStepBar(cur, "Order Progress (รอบปัจจุบัน)")}
 
-          <!-- กล่อง Big Lot 2027 -->
+          <!-- กล่อง Forecast Big Lot 2027-2028 -->
           ${b.bigLotReq && b.bigLotReq !== "-" ? `
             <div class="big-lot-box">
               <div class="big-lot-box-inner">
                 <div class="big-lot-title">
-                  <span>📦 Big Lot 2027</span>
+                  <span>📦 ${b.bigLotTitle}</span>
                   ${b.bigLotStatus ? `<span class="badge ${getStatusType(b.bigLotStatus)}" style="font-size: 0.72rem; padding: 2px 10px;">${b.bigLotStatus}</span>` : ""}
                 </div>
-                <div class="detail-list">
+                <div class="detail-list" style="margin-bottom: 0;">
                   <div class="detail-row"><span class="detail-key">Annual Req.:</span><span class="detail-val">${b.bigLotReq} ${b.bigLotBudget && b.bigLotBudget !== "-" ? `(Budget: ${b.bigLotBudget})` : ""}</span></div>
                   ${b.bigLotPlan && b.bigLotPlan !== "-" ? `<div class="detail-row"><span class="detail-key">Order Plan:</span><span class="detail-val">${b.bigLotPlan}</span></div>` : ""}
                   ${b.bigLotDeadline && b.bigLotDeadline !== "-" ? `<div class="detail-row"><span class="detail-key">PO Deadline:</span><span class="detail-val"><strong>${b.bigLotDeadline}</strong></span></div>` : ""}
@@ -2032,9 +2068,9 @@
             </div>
           ` : ""}
 
-          <!-- กล่องประวัติรอบสั่งซื้อที่ผ่านมา (กดเปิด/ปิดได้) -->
+          <!-- กล่องประวัติรอบสั่งซื้อที่ผ่านมา (กางออกพร้อมดูทันที) -->
           ${b.histories.map(h => `
-            <details class="history-details">
+            <details class="history-details" open>
               <summary class="history-summary">
                 <span>🕘 ประวัติ: ${h.title}</span>
                 ${h.status ? `<span class="badge ${getStatusType(h.status)}" style="font-size: 0.7rem; padding: 2px 9px;">${h.status}</span>` : ""}
