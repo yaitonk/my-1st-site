@@ -762,61 +762,54 @@
       border-style: solid;
     }
 
-    /* กล่อง Forecast Big Lot 2027-2028 */
-    .big-lot-box {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border-light);
-      font-size: 0.8rem;
-    }
-    .big-lot-box-inner {
-      background: var(--sub-bg);
-      border: 1px solid var(--border-light);
-      padding: 10px 12px;
-      border-radius: 8px;
-    }
-    .big-lot-title {
-      font-weight: 700;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      color: var(--text-main);
-    }
-
-    /* กล่องประวัติย้อนหลัง */
-    .history-details {
+    /* กล่องพับเก็บได้ (ใช้ร่วมกันทั้ง Forecast Big Lot 2027-2028 และ ประวัติย้อนหลัง) */
+    .collapsible-details {
       margin-top: 12px;
       border-top: 1px dashed var(--border-light);
       padding-top: 10px;
       font-size: 0.8rem;
     }
-    .history-summary {
+    .collapsible-summary {
       cursor: pointer;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--text-main);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 10px;
+      gap: 8px;
+      padding: 7px 11px;
       background: var(--sub-bg);
       border: 1px solid var(--border-light);
       border-radius: 8px;
       user-select: none;
       list-style: none;
     }
-    .history-summary::-webkit-details-marker { display: none; }
-    .history-summary:hover { color: var(--text-main); }
-    .history-body {
+    .collapsible-summary::-webkit-details-marker { display: none; }
+    .collapsible-summary:hover {
+      border-color: var(--text-muted);
+    }
+    .summary-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .summary-caret {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      transition: transform 0.15s ease;
+    }
+    details[open] > .collapsible-summary .summary-caret {
+      transform: rotate(90deg);
+    }
+    .collapsible-body {
       margin-top: 8px;
       padding: 10px 12px;
       background: var(--sub-bg);
       border: 1px solid var(--border-light);
       border-radius: 8px;
-      opacity: 0.95;
+      opacity: 0.96;
     }
-    [data-theme="eink"] .history-body { opacity: 1; }
+    [data-theme="eink"] .collapsible-body { opacity: 1; }
 
     /* Responsive Breakpoints */
     @media (max-width: 1120px) {
@@ -882,7 +875,7 @@
       <div class="section-header">
         <div class="section-eyebrow">รายการสารกาแฟ • INVENTORY & PROCUREMENT (39 รายการ)</div>
         <h2 class="section-title">สถานะสต็อกคงเหลือและแผนการสั่งซื้อ</h2>
-        <p class="section-desc">แสดงผลแถวละ 3 รายการ เรียงตามเวลาอัปเดตล่าสุด พร้อมข้อมูล Forecast Big Lot 2027-2028 และประวัติ Bridge Order</p>
+        <p class="section-desc">แสดงผลแถวละ 3 รายการ เรียงตามเวลาอัปเดตล่าสุด สามารถคลิกที่แถบ Forecast Big Lot 2027-2028 หรือ ประวัติ เพื่อเปิด/ย่อรายละเอียด</p>
       </div>
 
       <!-- Active Blend Filter Indicator -->
@@ -2050,14 +2043,17 @@
           <!-- แถบ Progress 3 ขั้นตอนสำหรับรอบปัจจุบัน -->
           ${renderStepBar(cur, "Order Progress (รอบปัจจุบัน)")}
 
-          <!-- กล่อง Forecast Big Lot 2027-2028 -->
+          <!-- กล่อง Forecast Big Lot 2027-2028 (กดย่อ/ขยายได้) -->
           ${b.bigLotReq && b.bigLotReq !== "-" ? `
-            <div class="big-lot-box">
-              <div class="big-lot-box-inner">
-                <div class="big-lot-title">
+            <details class="collapsible-details">
+              <summary class="collapsible-summary">
+                <span class="summary-left">
+                  <span class="summary-caret">▶</span>
                   <span>📦 ${b.bigLotTitle}</span>
-                  ${b.bigLotStatus ? `<span class="badge ${getStatusType(b.bigLotStatus)}" style="font-size: 0.72rem; padding: 2px 10px;">${b.bigLotStatus}</span>` : ""}
-                </div>
+                </span>
+                ${b.bigLotStatus ? `<span class="badge ${getStatusType(b.bigLotStatus)}" style="font-size: 0.7rem; padding: 2px 9px;">${b.bigLotStatus}</span>` : ""}
+              </summary>
+              <div class="collapsible-body">
                 <div class="detail-list" style="margin-bottom: 0;">
                   <div class="detail-row"><span class="detail-key">Annual Req.:</span><span class="detail-val">${b.bigLotReq} ${b.bigLotBudget && b.bigLotBudget !== "-" ? `(Budget: ${b.bigLotBudget})` : ""}</span></div>
                   ${b.bigLotPlan && b.bigLotPlan !== "-" ? `<div class="detail-row"><span class="detail-key">Order Plan:</span><span class="detail-val">${b.bigLotPlan}</span></div>` : ""}
@@ -2065,17 +2061,20 @@
                   ${b.bigLotRemark && b.bigLotRemark !== "-" ? `<div class="detail-row"><span class="detail-key">Remark:</span><span class="detail-val">${b.bigLotRemark}</span></div>` : ""}
                 </div>
               </div>
-            </div>
+            </details>
           ` : ""}
 
-          <!-- กล่องประวัติรอบสั่งซื้อที่ผ่านมา (กางออกพร้อมดูทันที) -->
+          <!-- กล่องประวัติรอบสั่งซื้อที่ผ่านมา (กดย่อ/ขยายได้) -->
           ${b.histories.map(h => `
-            <details class="history-details" open>
-              <summary class="history-summary">
-                <span>🕘 ประวัติ: ${h.title}</span>
+            <details class="collapsible-details">
+              <summary class="collapsible-summary">
+                <span class="summary-left">
+                  <span class="summary-caret">▶</span>
+                  <span>🕘 ประวัติ: ${h.title}</span>
+                </span>
                 ${h.status ? `<span class="badge ${getStatusType(h.status)}" style="font-size: 0.7rem; padding: 2px 9px;">${h.status}</span>` : ""}
               </summary>
-              <div class="history-body">
+              <div class="collapsible-body">
                 <div class="detail-list">
                   <div class="detail-row"><span class="detail-key">ยอดก่อนรับ:</span><span class="detail-val"><strong>${h.stock}</strong> (หมดเดิม ${h.runOut})</span></div>
                   <div class="detail-row"><span class="detail-key">Order Plan:</span><span class="detail-val">${h.orderPlan}</span></div>
