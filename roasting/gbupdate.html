@@ -962,6 +962,23 @@
     - po-date::
     - stock-date::
 
+- [[CBN0040273 / Yaluan / CSLP / GREEN ETH Yirgacheffe Washed 1000g]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: [[supreme]]
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 797,926 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: RD: 17,926 g / HQ: 780,000 g
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
 - [[CBN0040297 / Big Black Box / CSLP / Green Beans Vietnam SC 16 Natural 1000g]]
   - updated:: [[11-12-2026]] 12:00
   - roasting plan
@@ -1556,23 +1573,6 @@
     - pr-date::
     - po-date::
     - stock-date::
-
-- [[CBN0040273 / Yaluan / CSLP / GREEN ETH Yirgacheffe Washed 1000g]]
-  - updated:: [[11-12-2026]] 12:00
-  - roasting plan
-    - main:: -
-    - sub-blend:: -
-  - stock ==ยังไม่รีบมาก==
-    - current-stock:: 797,926 g
-    - run-out-date:: -
-    - order-plan:: -
-    - coverage:: -
-    - budget:: -
-    - remark:: RD: 17,926 g / HQ: 780,000 g
-    - step:: 0
-    - pr-date::
-    - po-date::
-    - stock-date::
   `;
 
   let currentFilter = "all";
@@ -1670,7 +1670,6 @@
     };
   }
 
-  // แปลงบรรทัดสูตร Blend เป็นโครงสร้างข้อมูลสำหรับกรองเมล็ดและแสดงสัดส่วน %
   function parseBlendLine(rawLine) {
     const slashIdx = rawLine.indexOf("/");
     let title = rawLine;
@@ -1685,13 +1684,11 @@
       ratio = match ? match[2].trim() : "";
     }
 
-    // แยกชื่อเบลนด์ย่อย กรณีเขียนรวม เช่น "brownie moo moo"
     let keywords = [title.toLowerCase()];
     if (title.toLowerCase().includes("brownie") && title.toLowerCase().includes("moo moo")) {
       keywords = ["brownie", "moo moo"];
     }
 
-    // ดึงสัดส่วน % ของแต่ละประเทศ/กลุ่มเมล็ด เช่น "thai 60%", "ethi 30%", "brazil 10%"
     const components = [];
     ratio.split("/").forEach(part => {
       const m = part.trim().match(/^([a-zA-Zก-๙]+)\s+(\d+%)$/);
@@ -1703,7 +1700,6 @@
     return { title, ratio: ratio.toLowerCase(), keywords, components };
   }
 
-  // หาสัดส่วน % ของเมล็ดเมื่อกดดูตาม Blend
   function getBeanRatioInBlend(bean, blendObj) {
     const nameLower = bean.name.toLowerCase();
     for (const comp of blendObj.components) {
