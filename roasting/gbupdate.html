@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Green Bean Inventory & Forecast 2027</title>
+  <title>Green Beans Stock Update & Forecast 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -597,7 +597,14 @@
       margin-bottom: 12px;
     }
     .sm-label { font-size: 0.7rem; color: var(--text-muted); font-weight: 500; }
-    .sm-val { font-size: 0.88rem; font-weight: 700; color: var(--text-main); font-variant-numeric: tabular-nums; margin-top: 1px; }
+    .sm-val { font-size: 0.88rem; font-weight: 700; color: var(--text-main); font-variant-numeric: tabular-nums; margin-top: 1px; line-height: 1.25; }
+    .sm-sub-unit {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
 
     .detail-list { display: grid; gap: 5px; font-size: 0.82rem; margin-bottom: 12px; }
     .detail-row { display: flex; gap: 6px; }
@@ -738,7 +745,7 @@
   <!-- Top Navigation -->
   <nav class="navbar">
     <div class="nav-inner">
-      <a href="#" class="brand">🌱 Casa Lapin Roastery • GB Inventory</a>
+      <a href="#" class="brand">🌱 Casa Lapin Roastery • GB Stock Update</a>
       <div class="nav-right">
         <div class="nav-links">
           <a href="#overview">ภาพรวม & ตัวเลขสำคัญ</a>
@@ -758,7 +765,7 @@
   <header class="hero" id="overview">
     <div class="hero-inner">
       <div class="pill" id="lastSyncPill">อัปเดตล่าสุด: กำลังโหลด...</div>
-      <h1 class="hero-title">Green Bean Inventory & <span>Forecast 2027</span></h1>
+      <h1 class="hero-title">Green Beans Stock Update & <span>Forecast 2027</span></h1>
       <p class="hero-desc">
         รายงานสถานะสารกาแฟคงเหลือ แผนการคั่ว และกำหนดการสั่งซื้อ (Bridge Order & Big Lot) เพื่อบริหารซัพพลายให้ต่อเนื่องและป้องกันภาวะของขาดหน้าโรงคั่ว
       </p>
@@ -786,7 +793,7 @@
       <div class="section-header">
         <div class="section-eyebrow">รายการสารกาแฟ • INVENTORY & PROCUREMENT (39 รายการ)</div>
         <h2 class="section-title">สถานะสต็อกคงเหลือและแผนการสั่งซื้อ</h2>
-        <p class="section-desc">แสดงผลแถวละ 3 รายการ เรียงตามเวลาอัปเดตล่าสุด สามารถกรองตามสถานะหรือค้นหาจากรหัส CBN / ชื่อสารกาแฟได้ทันที</p>
+        <p class="section-desc">แสดงผลแถวละ 3 รายการ เรียงตามเวลาอัปเดตล่าสุด พร้อมแสดงหน่วยกิโลกรัม (kg) กำกับในช่อง Current Stock</p>
       </div>
 
       <div class="controls">
@@ -1519,6 +1526,19 @@
     return match ? parseFloat(match[1]) : 0;
   }
 
+  // แปลงค่ากรัม (g) เป็นกิโลกรัม (kg) เพื่อแสดงผลกำกับด้านล่าง
+  function formatStockWithKg(stockStr) {
+    if (!stockStr || stockStr === "-") return "-";
+    // เช็คว่าเป็นหน่วยกรัม (ลงท้ายด้วย g หรือมีช่องว่าง g แต่ไม่ใช่ kg)
+    const isGrams = /(?:^|\s|\d)g(?:\s|$)/i.test(stockStr) && !/kg/i.test(stockStr);
+    if (!isGrams) return stockStr;
+
+    const grams = extractNumber(stockStr);
+    const kg = grams / 1000;
+    const kgFormatted = kg.toLocaleString(undefined, { maximumFractionDigits: 3 });
+    return `${stockStr}<span class="sm-sub-unit">(${kgFormatted} kg)</span>`;
+  }
+
   function parseDateObj(dateStr) {
     if (!dateStr) return null;
     const clean = cleanText(dateStr);
@@ -1711,6 +1731,7 @@
     const urgentBudget = urgentBeans.reduce((sum, b) => sum + extractNumber(b.current.budget), 0);
     const inStockBeans = beans.filter(b => extractNumber(b.current.stock) > 0);
     const lowestBean = [...inStockBeans].sort((a, b) => extractNumber(a.current.stock) - extractNumber(b.current.stock))[0];
+    const lowestKg = lowestBean ? (extractNumber(lowestBean.current.stock) / 1000).toLocaleString(undefined, { maximumFractionDigits: 3 }) : "0";
 
     document.getElementById("kpiGrid").innerHTML = `
       <div class="kpi-card ${urgentBeans.length > 0 ? "kpi-urgent" : ""}">
@@ -1730,7 +1751,7 @@
       </div>
       <div class="kpi-card">
         <div class="kpi-top"><span>LOWEST IN-STOCK</span><span>⚡</span></div>
-        <div class="kpi-val">${lowestBean ? lowestBean.current.stock : "0 g"}</div>
+        <div class="kpi-val">${lowestBean ? `${lowestBean.current.stock} (${lowestKg} kg)` : "0 g (0 kg)"}</div>
         <div class="kpi-sub">${lowestBean ? lowestBean.name : "ไม่มีรายการคงเหลือ"}</div>
       </div>
     `;
@@ -1794,7 +1815,7 @@
           <div class="sub-metrics">
             <div>
               <div class="sm-label">Current Stock</div>
-              <div class="sm-val highlight-metric">${cur.stock}</div>
+              <div class="sm-val highlight-metric">${formatStockWithKg(cur.stock)}</div>
             </div>
             <div>
               <div class="sm-label">Run-out Date</div>
