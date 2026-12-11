@@ -599,7 +599,7 @@
     .sm-label { font-size: 0.7rem; color: var(--text-muted); font-weight: 500; }
     .sm-val { font-size: 0.88rem; font-weight: 700; color: var(--text-main); font-variant-numeric: tabular-nums; margin-top: 1px; }
 
-    .detail-list { display: grid; gap: 5px; font-size: 0.82rem; }
+    .detail-list { display: grid; gap: 5px; font-size: 0.82rem; margin-bottom: 12px; }
     .detail-row { display: flex; gap: 6px; }
     .detail-key { color: var(--text-muted); min-width: 78px; font-weight: 500; flex-shrink: 0; }
     .detail-val { color: var(--text-main); flex: 1; word-break: break-word; }
@@ -784,7 +784,7 @@
     <!-- Section 2: Inventory & Procurement -->
     <section id="inventory">
       <div class="section-header">
-        <div class="section-eyebrow">รายการสารกาแฟ • INVENTORY & PROCUREMENT (38–53)</div>
+        <div class="section-eyebrow">รายการสารกาแฟ • INVENTORY & PROCUREMENT (39 รายการ)</div>
         <h2 class="section-title">สถานะสต็อกคงเหลือและแผนการสั่งซื้อ</h2>
         <p class="section-desc">แสดงผลแถวละ 3 รายการ เรียงตามเวลาอัปเดตล่าสุด สามารถกรองตามสถานะหรือค้นหาจากรหัส CBN / ชื่อสารกาแฟได้ทันที</p>
       </div>
@@ -804,7 +804,7 @@
 
 <script>
   // =========================================================================
-  // ✏️ ก๊อปปี้ข้อความจาก Logseq มาวางทับในนี้ได้เลย (ข้อมูลลำดับที่ 38-53 หน่วยกรัม)
+  // ✏️ ก๊อปปี้ข้อความจาก Logseq มาวางทับในนี้ได้เลย (ครบทั้ง 39 รายการ หน่วยกรัม)
   // =========================================================================
   const logseqRawData = `
 - [[gb forecast 2027/casa]]
@@ -812,6 +812,23 @@
   - [[bon bon]] / thai 30% / lao 70%
   - [[amber]] / thai 25% / lao 25% / vietnam 50%
   - [[brownie]] [[moo moo]] / brazil 30% / lao 70%
+
+- [[CBN0040298 / Big Black Box / CSLP / Green Beans Brazil Santos Natural Fine Cup 1000g]]
+  - updated:: [[11-12-2026]] 12:05
+  - roasting plan
+    - main:: -
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 600,000 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: HQ: 600,000 g
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
 
 - [[CBN0040141 / BBB / HQ / Green Beans Brazil Cerrado NY2/3 FC Natural]]
   - updated:: [[11-12-2026]] 12:00
@@ -830,7 +847,7 @@
     - po-date::
     - stock-date::
 
-- [[CBN0040295 / Big Black Box / CSLP / Green Beans Thai Chiang Rai Huai Chomphu]]
+- [[CBN0040295 / Big Black Box / CSLP / Green Beans Thai Chiang Rai Huai Chomphu 1000g]]
   - updated:: [[11-12-2026]] 12:00
   - roasting plan
     - main:: -
@@ -847,7 +864,7 @@
     - po-date::
     - stock-date::
 
-- [[CBN0040297 / Big Black Box / CSLP / Green Beans Vietnam SC 16 Natural]]
+- [[CBN0040297 / Big Black Box / CSLP / Green Beans Vietnam SC 16 Natural 1000g]]
   - updated:: [[11-12-2026]] 12:00
   - roasting plan
     - main:: -
@@ -864,7 +881,7 @@
     - po-date::
     - stock-date::
 
-- [[CBN0040264 / Brave / CSLP / Green Beans Peru El Mirador Geisha Washed]]
+- [[CBN0040264 / Brave / CSLP / Green Beans Peru El Mirador Geisha Washed 1000g]]
   - updated:: [[11-12-2026]] 12:00
   - roasting plan
     - main:: -
@@ -881,7 +898,7 @@
     - po-date::
     - stock-date::
 
-- [[CBN0040243 / Brave / CSLP / Green Beans Colombia La Terraza Gesha Washed]]
+- [[CBN0040243 / Brave / CSLP / Green Beans Colombia La Terraza Gesha Washed 1000g]]
   - updated:: [[11-12-2026]] 12:00
   - roasting plan
     - main:: -
@@ -898,7 +915,7 @@
     - po-date::
     - stock-date::
 
-- [[CBN0040260 / Chang&Co / Green Beans ETH - Alo Martius WA Pack1]]
+- [[CBN0040260 / Chang&Co / Green Beans ETH - Alo Martius WA Pack1 1000g]]
   - updated:: [[11-12-2026]] 12:00
   - roasting plan
     - main:: -
@@ -915,7 +932,7 @@
     - po-date::
     - stock-date::
 
-- [[CBN0040259 / Chang&Co / Green Beans Panama Santamaria Gesha Washed GW3A]]
+- [[CBN0040259 / Chang&Co / Green Beans Panama Santamaria Gesha Washed GW3A 1000g]]
   - updated:: [[11-12-2026]] 12:00
   - roasting plan
     - main:: -
@@ -932,7 +949,7 @@
     - po-date::
     - stock-date::
 
-- [[CBN0040258 / Chang&Co / Green Beans Peru Amazona Santos Geisha Black Honey]]
+- [[CBN0040258 / Chang&Co / Green Beans Peru Amazona Santos Geisha Black Honey 1000g]]
   - updated:: [[11-12-2026]] 12:00
   - roasting plan
     - main:: -
@@ -1080,6 +1097,380 @@
     - coverage:: 0.00 เดือน
     - budget:: -
     - remark:: อัตราใช้ 8 g/เดือน (2 g/week) | HQ: SAFE | สารขาดที่ต้องมี/เดือน: -8.00 g
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
+- [[CBN0040236 / Green Beans KEN Nyeri AA Kiandu Mutheka (Fully washed)]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: -
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 260 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: อัตราใช้ 0 g/เดือน | RD: 260 g
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
+- [[CBN0040242 / Green Beans KEN Nyeri Gatina AA Washed]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: -
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 30,000 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: อัตราใช้ 0 g/เดือน | RD: 30,000 g
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
+- [[CBN0040089 / Green Beans Laos SC16]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: -
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 571,732 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: RD: 21,732 g / HQ: 550,000 g
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
+- [[CBN0040232 / Green Beans Maneepruke Honey 2025 SCA]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: -
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 0 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: อัตราใช้ 0 g/เดือน
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
+- [[CBN0040201 / Green Beans Myanmar Catuia]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: -
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 218,510 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: RD: 18,510 g / HQ: 200,000 g
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
+- [[CBN0040169 / Green Beans Panama Gesha Janson Washed]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: -
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 0 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: อัตราใช้ 0 g/เดือน
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
+- [[CBN0040139 / Green Beans Pangkon Kenya - Styled Washed]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: -
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 0 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: อัตราใช้ 0 g/เดือน
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
+- [[CBN0040085 / Green Beans Robusta Red Cherry]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: -
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 0 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: อัตราใช้ 0 g/เดือน
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
+- [[CBN0040251 / Jang & CO / CSLP / Green Beans Kenya Moran Washed 1000g]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: -
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 9,950 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: อัตราใช้ 0 g/เดือน | RD: 9,950 g
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
+- [[CBN0040250 / Jang & CO / CSLP / Green Beans Ethiopia Sidamo Twakok Natural 1000g]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: -
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 0 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: อัตราใช้ 0 g/เดือน
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
+- [[CBN0040267 / PIYARAT / CSLP / Green Beans Panama ASD Honey 1000g]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: -
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 7,411 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: RD: 1,411 g / HQ: 6,000 g
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
+- [[CBN0040248 / PIYARAT / CSLP / Green Beans Panama La Mascarada 1000g]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: -
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 5,824 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: อัตราใช้ 0 g/เดือน | RD: 5,824 g
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
+- [[CBN0040252 / Sweet&Clean / CSLP / Green Beans COL - La Santa Barbara 1000g]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: -
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 0 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: อัตราใช้ 0 g/เดือน
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
+- [[CBN0040257 / Sweet&Clean / CSLP / Green Beans COL- La Parada 1000g]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: -
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 11,807 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: อัตราใช้ 0 g/เดือน | RD: 11,807 g
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
+- [[CBN0040255 / Sweet&Clean / CSLP / Green Beans COS - Tarrazu Gesha 1000g]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: -
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 8,640 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: อัตราใช้ 0 g/เดือน | RD: 8,640 g
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
+- [[CBN0040270 / Sweet&Clean / CSLP / Green Beans EL -San Francisco 1000g]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: -
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 48,852 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: RD: 3,852 g / HQ: 45,000 g
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
+- [[CBN0040253 / Sweet&Clean / CSLP / Green Beans ETH - Buku Hambella 1000g]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: -
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 60,000 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: RD: 60,000 g
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
+- [[CBN0040271 / Sweet&Clean / CSLP / Green Beans ETH Nenka Natura#1 1000g]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: -
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 215,158 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: RD: 35,158 g / HQ: 180,000 g
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
+- [[CBN0040272 / Sweet&Clean / CSLP / Green Beans ETH Nenka Natura#2 1000g]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: -
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 120,000 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: HQ: 120,000 g
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
+- [[CBN0040256 / Sweet&Clean / CSLP / Green Beans KEN- Embu AB Gicheerori 1000g]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: -
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 0 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: อัตราใช้ 0 g/เดือน
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
+- [[CBN0040254 / Sweet&Clean / CSLP / Green Beans KEN- AA Muranga Gondo 1000g]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: -
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 22,250 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: RD: 7,250 g / HQ: 15,000 g
+    - step:: 0
+    - pr-date::
+    - po-date::
+    - stock-date::
+
+- [[CBN0040273 / Yaluan / CSLP / GREEN ETH Yirgacheffe Washed 1000g]]
+  - updated:: [[11-12-2026]] 12:00
+  - roasting plan
+    - main:: -
+    - sub-blend:: -
+  - stock ==ยังไม่รีบมาก==
+    - current-stock:: 797,926 g
+    - run-out-date:: -
+    - order-plan:: -
+    - coverage:: -
+    - budget:: -
+    - remark:: RD: 17,926 g / HQ: 780,000 g
     - step:: 0
     - pr-date::
     - po-date::
