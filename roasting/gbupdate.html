@@ -950,7 +950,7 @@
 
 <script>
   // =========================================================================
-  // ✏️ ก๊อปปี้ข้อความจาก Logseq มาวางทับในนี้ได้เลย (ครบทั้ง 39 รายการ)
+  // ✏️ ก๊อปปี้ข้อความจาก Logseq มาวางทับในนี้ได้เลย (รองรับทั้ง ==...== และ ^^...^^)
   // =========================================================================
   const logseqRawData = `
 - [[gb forecast 2027/casa]]
@@ -1334,21 +1334,66 @@
     - stock-date::
 
 - [[CBN0040089 / Green Beans Laos SC16]]
-  - updated:: [[11-12-2026]] 12:00
-  - roasting plan
-    - main:: [[bon bon]], [[brownie]], [[moo moo]]
-    - sub-blend:: [[amber]]
-  - stock ==ยังไม่รีบมาก==
-    - current-stock:: 571,732 g
-    - run-out-date:: -
-    - order-plan:: -
-    - coverage:: -
-    - budget:: -
-    - remark:: RD: 21,732 g / HQ: 550,000 g
-    - step:: 0
-    - pr-date::
-    - po-date::
-    - stock-date::
+	-
+	  updated:: [[15-12-2026]] 10:51
+	- roasting plan
+		-
+		  main:: [[bon bon]], [[brownie]], [[moo moo]]
+		-
+		  sub-blend:: [[amber]]
+	- stock ^^เร่งด่วน^^
+		-
+		  current-stock:: 150,000 g
+		-
+		  run-out-date:: 30-12-2026
+		-
+		  order-plan:: สั่งเพิ่มอีก 1.5 ตัน (1,500,000 g)
+		-
+		  coverage:: [[04-01-2027]] - [[31-03-2027]]
+		-
+		  budget:: 412,500 บาท (275 บาท/kg)
+		-
+		  remark:: bridge order to prevent stockout while awaiting the bulk shipment.
+		-
+		  step:: 0
+		-
+		  pr-date:: [[15-12-2026]]
+		-
+		  po-date:: -
+		-
+		  stock-date:: -
+	- forecast big lot 2027-2028 ^^สั่งทีหลังได้^^
+		-
+		  annual-req:: 6,000 kg (1 เมษายน 2027 - 31 มีนาคม 2028)
+		-
+		  budget:: 1,650,000 บาท (275 บาท/kg)
+		-
+		  order-plan:: เเบ่งซื้อเป็น 2 รอบ ทุก 6 เดือน
+		-
+		  po-deadline:: [[22-03-2027]]
+		-
+		  remark:: in progress กำลังดำเนินการวางแผนการจัดซื้ออยู่ ยังไม่แล้วเสร็จ (เมล็ดหาไม่ยาก)
+	- stock (history - อัปเดต 11-12-2026) ^^บันทึกย้อนหลัง^^
+		-
+		  current-stock:: 571,732 g
+		-
+		  run-out-date:: -
+		-
+		  order-plan:: -
+		-
+		  coverage:: -
+		-
+		  budget:: -
+		-
+		  remark:: RD: 21,732 g / HQ: 550,000 g
+		-
+		  step:: 0
+		-
+		  pr-date:: -
+		-
+		  po-date:: -
+		-
+		  stock-date:: -
 
 - [[CBN0040232 / Green Beans Maneepruke Honey 2025 SCA]]
   - updated:: [[11-12-2026]] 12:00
@@ -1809,7 +1854,9 @@
   }
 
   function parseLogseq(raw) {
-    const blocks = raw.trim().split(/\n(?=-\s*\[\[)/);
+    // รองรับกรณีที่ Logseq ขึ้นบรรทัดใหม่หลังเครื่องหมาย "-" เวลา copy/export
+    const normalizedRaw = raw.replace(/^(\s*)-\s*\n\s*/gm, "$1- ");
+    const blocks = normalizedRaw.trim().split(/\n(?=-\s*\[\[)/);
     const blends = [];
     const beans = [];
 
