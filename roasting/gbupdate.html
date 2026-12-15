@@ -1070,7 +1070,7 @@
       <div class="section-header">
         <div class="section-eyebrow" id="inventoryEyebrow">รายการสารกาแฟ • INVENTORY & PROCUREMENT</div>
         <h2 class="section-title">สถานะสต็อกคงเหลือและแผนการสั่งซื้อ</h2>
-        <p class="section-desc">หน้าหลักแสดงเฉพาะรายการที่ยังมีสต็อกคงเหลือ (> 0 g) ส่วนเมล็ดที่ใช้หมดแล้วสามารถกดดูได้ที่ปุ่ม Archived</p>
+        <p class="section-desc">หน้าหลักแสดงเฉพาะรายการที่ยังมีสต็อกคงเหลือ (> 0 g) ตัดรายการใน Archived ออก ส่วนเมล็ดที่ใช้หมดแล้วสามารถกดดูได้ที่ปุ่ม Archived หรือปุ่มทั้งหมด</p>
       </div>
 
       <!-- Active Blend Filter Indicator -->
@@ -1078,7 +1078,8 @@
 
       <div class="controls">
         <input type="text" id="searchInput" class="search-box" placeholder="ค้นหารหัส CBN, ชื่อสารกาแฟ, ซัพพลายเออร์..." onkeyup="render()">
-        <button class="btn active" id="allInStockBtn" onclick="setFilter('all', this)">ทั้งหมด (มีสต็อก)</button>
+        <button class="btn" id="allBeansBtn" onclick="setFilter('all', this)">ทั้งหมด (รวม Archived)</button>
+        <button class="btn active" id="activeStockBtn" onclick="setFilter('active', this)">🟢 เมล็ดที่ยัง Active</button>
         <button class="btn" id="forecastBtn" onclick="setFilter('forecast', this)">📅 มี Forecast</button>
         <button class="btn" id="urgentBtn" onclick="setFilter('เร่งด่วน', this)">🔴 เร่งด่วน</button>
         <button class="btn" id="normalBtn" onclick="setFilter('ยังไม่รีบมาก', this)">🟡 ยังไม่รีบมาก</button>
@@ -1818,7 +1819,7 @@
     - stock-date::
   `;
 
-  let currentFilter = "all";
+  let currentFilter = "active";
   let selectedBlendIdx = null;
   let isNewestFirst = true;
 
@@ -2202,7 +2203,8 @@
 
     document.getElementById("inventoryEyebrow").textContent =
       `รายการสารกาแฟ • ACTIVE (${inStockBeans.length}) / ARCHIVED (${archivedBeans.length})`;
-    document.getElementById("allInStockBtn").textContent = `ทั้งหมด (${inStockBeans.length})`;
+    document.getElementById("allBeansBtn").textContent = `ทั้งหมด (${beans.length})`;
+    document.getElementById("activeStockBtn").textContent = `🟢 เมล็ดที่ยัง Active (${inStockBeans.length})`;
     document.getElementById("forecastBtn").textContent = `📅 มี Forecast (${forecastBeans.length})`;
     document.getElementById("archivedBtn").textContent = `📦 Archived (${archivedBeans.length})`;
 
@@ -2256,16 +2258,15 @@
     }
 
     const q = cleanText(document.getElementById("searchInput").value).toLowerCase();
-    const isArchivedView = currentFilter === "archived";
-    const isForecastView = currentFilter === "forecast";
 
     const filtered = beans
       .filter(b => {
         const stockNum = extractNumber(b.current.stock);
-        if (isArchivedView) return stockNum === 0;
-        if (isForecastView) return hasForecast(b);
-        if (stockNum <= 0) return false;
         if (currentFilter === "all") return true;
+        if (currentFilter === "active") return stockNum > 0;
+        if (currentFilter === "archived") return stockNum === 0;
+        if (currentFilter === "forecast") return hasForecast(b);
+        if (stockNum <= 0) return false;
         if (currentFilter === "เร่งด่วน") return b.current.statusType === "urgent";
         if (currentFilter === "ยังไม่รีบมาก") return b.current.statusType === "normal";
         return b.current.status.includes(currentFilter);
