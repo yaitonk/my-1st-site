@@ -937,8 +937,8 @@
         <input type="text" id="searchInput" class="search-box" placeholder="ค้นหารหัส CBN, ชื่อสารกาแฟ, ซัพพลายเออร์..." onkeyup="render()">
         <button class="btn active" id="allInStockBtn" onclick="setFilter('all', this)">ทั้งหมด (มีสต็อก)</button>
         <button class="btn" id="forecastBtn" onclick="setFilter('forecast', this)">📅 มี Forecast</button>
-        <button class="btn" onclick="setFilter('เร่งด่วน', this)">🔴 เร่งด่วน</button>
-        <button class="btn" onclick="setFilter('ยังไม่รีบมาก', this)">🟡 ยังไม่รีบมาก</button>
+        <button class="btn" id="urgentBtn" onclick="setFilter('เร่งด่วน', this)">🔴 เร่งด่วน</button>
+        <button class="btn" id="normalBtn" onclick="setFilter('ยังไม่รีบมาก', this)">🟡 ยังไม่รีบมาก</button>
         <button class="btn btn-archived" id="archivedBtn" onclick="setFilter('archived', this)">📦 Archived (0 g)</button>
         <button class="btn" id="sortBtn" onclick="toggleSort()">เวลา: ล่าสุดก่อน ↓</button>
       </div>
@@ -1032,7 +1032,7 @@
   - roasting plan
     - main:: -
     - sub-blend:: [[brownie]], [[moo moo]], [[supreme]]
-  - stock ==-date:: 11-12-2026==
+  - stock ==ยังไม่รีบมาก==
     - current-stock:: 13,180 g
     - run-out-date:: 11-12-2026
     - order-plan:: ใช้ brazil santos แทน
@@ -1902,7 +1902,7 @@
         activeHistory.status = headerMatch ? headerMatch[2].trim() : "";
         activeHistory.statusType = getStatusType(activeHistory.status);
         currentBean.histories.push(activeHistory);
-      } else if (/^stock\b/i.test(cleaned)) {
+      } else if (/^stock(?!-date)\b/i.test(cleaned)) {
         section = "stock";
         const st = cleaned.replace(/^stock\b/i, "").trim();
         currentBean.current.status = st;
@@ -2226,6 +2226,5 @@
   initTheme();
   render();
 </script>   
-  </body>
+</body>
 </html>
-
