@@ -1853,10 +1853,12 @@
     return Boolean(bean.bigLotReq && bean.bigLotReq !== "-");
   }
 
-  function parseLogseq(raw) {
-    // รองรับกรณีที่ Logseq ขึ้นบรรทัดใหม่หลังเครื่องหมาย "-" เวลา copy/export
-    const normalizedRaw = raw.replace(/^(\s*)-\s*\n\s*/gm, "$1- ");
-    const blocks = normalizedRaw.trim().split(/\n(?=-\s*\[\[)/);
+    function parseLogseq(raw) {
+    // ล้าง \r และรวมบรรทัดที่มีแต่ "-" เข้ากับบรรทัดถัดไป ไม่ว่าจะเป็น space หรือ tab
+    const normalizedRaw = raw
+      .replace(/\r\n/g, "\n")
+      .replace(/^[ \t]*-[ \t]*\n+[ \t]*/gm, "- ");
+    const blocks = normalizedRaw.trim().split(/\n(?=[ \t]*-[ \t]*\[\[)/);
     const blends = [];
     const beans = [];
 
