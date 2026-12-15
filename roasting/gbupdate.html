@@ -471,6 +471,7 @@
     .blend-card:nth-child(2) { border-left-color: #0284c7; }
     .blend-card:nth-child(3) { border-left-color: #d97706; }
     .blend-card:nth-child(4) { border-left-color: #7c3aed; }
+    .blend-card:nth-child(5) { border-left-color: #db2777; }
     [data-theme="eink"] .blend-card {
       border-width: 1.5px;
       border-left-width: 5px;
@@ -507,6 +508,7 @@
     .blend-ratio {
       font-size: 0.86rem;
       color: var(--text-muted);
+      line-height: 1.45;
     }
 
     /* Active Blend Banner */
@@ -958,6 +960,7 @@
   - [[bon bon]] / thai 30% / lao 70%
   - [[amber]] / thai 25% / lao 25% / vietnam 50%
   - [[brownie]] [[moo moo]] / brazil 30% / lao 70%
+  - [[berry blossom]] / สูตร 1: ethi natural 100% | สูตร 2: ethi natural 50% + thai natural porjai 50%
 
 - [[CBN0040295 / Big Black Box / CSLP / Green Beans Thai Chiang Rai Huai Chomphu 1000g]]
   - updated:: [[11-12-2026]] 12:00
@@ -1814,6 +1817,18 @@
 
   function getBeanRatioInBlend(bean, blendObj) {
     const nameLower = bean.name.toLowerCase();
+    const blendLower = blendObj.title.toLowerCase();
+
+    // เงื่อนไขเฉพาะสำหรับสูตร Berry Blossom (มี 2 สูตรย่อย)
+    if (blendLower.includes("berry blossom")) {
+      if (nameLower.includes("porjai") || (nameLower.includes("thai") && nameLower.includes("natural"))) {
+        return "สูตร 2: Thai Natural Porjai 50%";
+      }
+      if (nameLower.includes("eth") && (nameLower.includes("natural") || nameLower.includes("natura"))) {
+        return "สูตร 1: Ethi Natural 100% | สูตร 2: 50%";
+      }
+    }
+
     for (const comp of blendObj.components) {
       if (comp.origin === "thai" && (nameLower.includes("thai") || nameLower.includes("doi chang") || nameLower.includes("doi saket") || nameLower.includes("huai chomphu"))) {
         return `Thai ${comp.pct}`;
