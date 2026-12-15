@@ -1709,7 +1709,7 @@
   // =========================================================================
   function cleanText(str) {
     return str
-      .replace(/[\u200B-\u200D\uFEFF\u00A0]/g, " ") // ลบ zero-width space และ non-breaking space
+      .replace(/[\u200B-\u200D\uFEFF\u00A0]/g, " ")
       .replace(/\[\[|\]\]|==|\^\^/g, "")
       .replace(/\s+/g, " ")
       .normalize("NFC")
@@ -1844,10 +1844,14 @@
       .replace(/\r\n/g, "\n")
       .replace(/^[ \t]*-[ \t]*\n+[ \t]*/gm, "- ");
 
+    // เก็บระดับย่อหน้า (indent) เพื่อแยกหัวข้อระดับบนสุดออกจากรายการย่อย
     const lines = normalized
       .split("\n")
-      .map(l => l.trim())
-      .filter(l => l !== "" && l !== "-");
+      .map(l => ({
+        indent: l.search(/\S/),
+        text: l.trim()
+      }))
+      .filter(l => l.text !== "" && l.text !== "-");
 
     const blends = [];
     const beans = [];
@@ -1856,8 +1860,8 @@
     let section = "root";
     let activeHistory = null;
 
-    lines.forEach(rawLine => {
-      const isTopBlock = /^-\s*\[\[/.test(rawLine);
+    lines.forEach(({ indent, text: rawLine }) => {
+      const isTopBlock = indent === 0 && /^-\s*\[\[/.test(rawLine);
       const cleaned = cleanText(rawLine.replace(/^-\s*/, ""));
       if (!cleaned) return;
 
