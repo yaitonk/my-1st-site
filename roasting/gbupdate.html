@@ -1853,90 +1853,100 @@
     return Boolean(bean.bigLotReq && bean.bigLotReq !== "-");
   }
 
-    function parseLogseq(raw) {
-    // ล้าง \r และรวมบรรทัดที่มีแต่ "-" เข้ากับบรรทัดถัดไป ไม่ว่าจะเป็น space หรือ tab
-    const normalizedRaw = raw
+      function parseLogseq(raw) {
+    // 1. รวมบรรทัดที่ Logseq ขึ้นบรรทัดใหม่หลังเครื่องหมาย "-" ให้กลับมาอยู่บรรทัดเดียวกัน
+    const lines = raw
       .replace(/\r\n/g, "\n")
-      .replace(/^[ \t]*-[ \t]*\n+[ \t]*/gm, "- ");
-    const blocks = normalizedRaw.trim().split(/\n(?=[ \t]*-[ \t]*\[\[)/);
+      .replace(/^[ \t]*-[ \t]*\n+[ \t]*/gm, "- ")
+      .split("\n")
+      .map(l => l.trim())
+      .filter(l => l !== "" && l !== "-");
+
     const blends = [];
     const beans = [];
+    let currentBean = null;
+    let inBlendSection = false;
+    let section = "root";
+    let activeHistory = null;
 
-    blocks.forEach(block => {
-      const lines = block
-        .split("\n")
-        .map(l => l.trim())
-        .filter(l => l !== "" && l !== "-");
+    lines.forEach(rawLine => {
+      const cleaned = cleanText(rawLine.replace(/^-\s*/, ""));
+      if (!cleaned) return;
 
-      if (!lines.length) return;
+      // เช็กว่าเป็นหัวข้อหลักระดับบนสุด [[...]] หรือไม่
+      const isTopBlock = /^[ \t]*-\s*\[\[/.test(rawLine);
 
-      const title = cleanText(lines[0].replace(/^-\s*/, ""));
-      if (title.toLowerCase().includes("gb forecast")) {
-        lines.slice(1).forEach(l => {
-          const cleaned = cleanText(l.replace(/^-\s*/, ""));
-          blends.push(parseBlendLine(cleaned));
-        });
+      if (isTopBlock) {
+        if (cleaned.toLowerCase().includes("gb forecast")) {
+          inBlendSection = true;
+          currentBean = null;
+          return;
+        }
+        inBlendSection = false;
+        currentBean = {
+          name: cleaned, updated: "", main: "", sub: "",
+          current: createEmptyStockObj(),
+          histories: [],
+          bigLotTitle: "Forecast Big Lot 2027-2028",
+          bigLotStatus: "", bigLotReq: "", bigLotBudget: "", bigLotPlan: "", bigLotRemark: "", bigLotDeadline: ""
+        };
+        beans.push(currentBean);
+        section = "root";
+        activeHistory = null;
         return;
       }
 
-      const item = {
-        name: title, updated: "", main: "", sub: "",
-        current: createEmptyStockObj(),
-        histories: [],
-        bigLotTitle: "Forecast Big Lot 2027-2028",
-        bigLotStatus: "", bigLotReq: "", bigLotBudget: "", bigLotPlan: "", bigLotRemark: "", bigLotDeadline: ""
-      };
+      if (inBlendSection) {
+        blends.push(parseBlendLine(cleaned));
+        return;
+      }
 
-      let section = "root";
-      let activeHistory = null;
+      if (!currentBean) return;
 
-      lines.slice(1).forEach(rawLine => {
-        const line = cleanText(rawLine.replace(/^-\s*/, ""));
-        const getVal = (prefixRegex) => line.replace(prefixRegex, "").trim() || "-";
+      const getVal = (prefixRegex) => cleaned.replace(prefixRegex, "").trim() || "-";
 
-        if (/^updated::?/i.test(line)) {
-          item.updated = getVal(/^updated::?/i);
-        } else if (/^roasting plan/i.test(line)) {
-          section = "roast";
-        } else if (/^stock\s*\((history|archive)/i.test(line)) {
-          section = "history";
-          activeHistory = createEmptyStockObj();
-          const headerMatch = line.match(/^stock\s*\(([^)]+)\)\s*(.*)$/i);
-          activeHistory.title = headerMatch ? headerMatch[1].trim() : "History";
-          activeHistory.status = headerMatch ? headerMatch[2].trim() : "";
-          item.histories.push(activeHistory);
-        } else if (/^stock/i.test(line)) {
-          section = "stock";
-          item.current.status = line.replace(/^stock/i, "").trim();
-        } else if (/^(forecast\s*)?big lot/i.test(line)) {
-          section = "biglot";
-          item.bigLotStatus = line.replace(/^(forecast\s*)?big lot[\s\d-]*/i, "").trim();
-        } else if (section === "roast") {
-          if (/^main::?/i.test(line)) item.main = getVal(/^main::?/i);
-          if (/^(sub-blend|option)::?:?/i.test(line)) item.sub = getVal(/^(sub-blend|option)::?:?/i);
-        } else if (section === "stock" || section === "history") {
-          const target = section === "stock" ? item.current : activeHistory;
-          if (!target) return;
-          if (/^current-stock::?/i.test(line)) target.stock = getVal(/^current-stock::?/i);
-          if (/^run-out-date::?/i.test(line)) target.runOut = getVal(/^run-out-date::?/i);
-          if (/^order-plan::?/i.test(line)) target.orderPlan = getVal(/^order-plan::?/i);
-          if (/^coverage::?/i.test(line)) target.coverage = getVal(/^coverage::?/i);
-          if (/^budget::?/i.test(line)) target.budget = getVal(/^budget::?/i);
-          if (/^remark::?/i.test(line)) target.remark = getVal(/^remark::?/i);
-          if (/^step::?/i.test(line)) target.step = getVal(/^step::?/i);
-          if (/^pr-date::?/i.test(line)) target.prDate = getVal(/^pr-date::?/i);
-          if (/^po-date::?/i.test(line)) target.poDate = getVal(/^po-date::?/i);
-          if (/^(stock-date|in-date|received-date)::?:?/i.test(line)) target.stockDate = getVal(/^(stock-date|in-date|received-date)::?:?/i);
-        } else if (section === "biglot") {
-          if (/^ann(au|ua)l-req\.?::?/i.test(line)) item.bigLotReq = getVal(/^ann(au|ua)l-req\.?::?/i);
-          if (/^budget::?/i.test(line)) item.bigLotBudget = getVal(/^budget::?/i);
-          if (/^order-plan::?/i.test(line)) item.bigLotPlan = getVal(/^order-plan::?/i);
-          if (/^remark::?/i.test(line)) item.bigLotRemark = getVal(/^remark::?/i);
-          if (/^po-deadline::?/i.test(line)) item.bigLotDeadline = getVal(/^po-deadline::?/i);
-        }
-      });
-      beans.push(item);
+      if (/^updated::?/i.test(cleaned)) {
+        currentBean.updated = getVal(/^updated::?/i);
+      } else if (/^roasting plan/i.test(cleaned)) {
+        section = "roast";
+      } else if (/^stock\s*\((history|archive)/i.test(cleaned)) {
+        section = "history";
+        activeHistory = createEmptyStockObj();
+        const headerMatch = cleaned.match(/^stock\s*\(([^)]+)\)\s*(.*)$/i);
+        activeHistory.title = headerMatch ? headerMatch[1].trim() : "History";
+        activeHistory.status = headerMatch ? headerMatch[2].trim() : "";
+        currentBean.histories.push(activeHistory);
+      } else if (/^stock/i.test(cleaned)) {
+        section = "stock";
+        currentBean.current.status = cleaned.replace(/^stock/i, "").trim();
+      } else if (/^(forecast\s*)?big lot/i.test(cleaned)) {
+        section = "biglot";
+        currentBean.bigLotStatus = cleaned.replace(/^(forecast\s*)?big lot[\s\d-]*/i, "").trim();
+      } else if (section === "roast") {
+        if (/^main::?/i.test(cleaned)) currentBean.main = getVal(/^main::?/i);
+        if (/^(sub-blend|option)::?:?/i.test(cleaned)) currentBean.sub = getVal(/^(sub-blend|option)::?:?/i);
+      } else if (section === "stock" || section === "history") {
+        const target = section === "stock" ? currentBean.current : activeHistory;
+        if (!target) return;
+        if (/^current-stock::?/i.test(cleaned)) target.stock = getVal(/^current-stock::?/i);
+        if (/^run-out-date::?/i.test(cleaned)) target.runOut = getVal(/^run-out-date::?/i);
+        if (/^order-plan::?/i.test(cleaned)) target.orderPlan = getVal(/^order-plan::?/i);
+        if (/^coverage::?/i.test(cleaned)) target.coverage = getVal(/^coverage::?/i);
+        if (/^budget::?/i.test(cleaned)) target.budget = getVal(/^budget::?/i);
+        if (/^remark::?/i.test(cleaned)) target.remark = getVal(/^remark::?/i);
+        if (/^step::?/i.test(cleaned)) target.step = getVal(/^step::?/i);
+        if (/^pr-date::?/i.test(cleaned)) target.prDate = getVal(/^pr-date::?/i);
+        if (/^po-date::?/i.test(cleaned)) target.poDate = getVal(/^po-date::?/i);
+        if (/^(stock-date|in-date|received-date)::?:?/i.test(cleaned)) target.stockDate = getVal(/^(stock-date|in-date|received-date)::?:?/i);
+      } else if (section === "biglot") {
+        if (/^ann(au|ua)l-req\.?::?/i.test(cleaned)) currentBean.bigLotReq = getVal(/^ann(au|ua)l-req\.?::?/i);
+        if (/^budget::?/i.test(cleaned)) currentBean.bigLotBudget = getVal(/^budget::?/i);
+        if (/^order-plan::?/i.test(cleaned)) currentBean.bigLotPlan = getVal(/^order-plan::?/i);
+        if (/^remark::?/i.test(cleaned)) currentBean.bigLotRemark = getVal(/^remark::?/i);
+        if (/^po-deadline::?/i.test(cleaned)) currentBean.bigLotDeadline = getVal(/^po-deadline::?/i);
+      }
     });
+
     return { blends, beans };
   }
 
