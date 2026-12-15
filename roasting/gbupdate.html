@@ -213,6 +213,78 @@
       --step-curr-border: #111111;
     }
 
+    /* =========================================
+       4. E-Ink Dark Mode (Matte Charcoal High-Contrast)
+       ========================================= */
+    [data-theme="eink-dark"] {
+      --nav-bg: #121212;
+      --hero-bg-start: #121212;
+      --hero-bg-end: #121212;
+      --hero-text: #eceae4;
+      --hero-muted: #a8a6a0;
+      --hero-card: #1a1a1a;
+      --hero-border: #d8d6d0;
+
+      --accent: #eceae4;
+      --accent-light: #eceae4;
+      --accent-pill-bg: #262626;
+
+      --body-bg: #121212;
+      --card-bg: #181818;
+      --sub-bg: #222222;
+      --text-main: #eceae4;
+      --text-muted: #a8a6a0;
+      --border-light: #787670;
+      --shadow-card: none;
+      --shadow-hover: none;
+
+      --urgent-card-bg: #181818;
+      --urgent-top-color: #eceae4;
+      --urgent-border: #eceae4;
+      --urgent-sub-bg: #2a2a2a;
+      --urgent-text: #ffffff;
+
+      --normal-top-color: #a8a6a0;
+      --normal-sub-bg: #222222;
+      --normal-sub-border: #8e8c86;
+      --normal-text: #eceae4;
+
+      --later-top-color: #6e6c66;
+      --later-sub-bg: #202020;
+      --later-sub-border: #66645e;
+      --later-text: #d0cec8;
+
+      --archived-top-color: #55534e;
+      --archived-sub-bg: #1e1e1e;
+      --archived-sub-border: #55534e;
+      --archived-text: #9e9c96;
+
+      --badge-urgent-bg: #eceae4;
+      --badge-urgent-text: #121212;
+      --badge-normal-bg: #2a2a2a;
+      --badge-normal-text: #eceae4;
+      --badge-normal-border: #eceae4;
+      --badge-later-bg: #181818;
+      --badge-later-text: #d0cec8;
+      --badge-later-border: #8e8c86;
+      --badge-done-bg: #2a2a2a;
+      --badge-done-text: #eceae4;
+      --badge-done-border: #eceae4;
+      --badge-archived-bg: #222222;
+      --badge-archived-text: #a8a6a0;
+      --badge-archived-border: #6e6c66;
+
+      --step-idle-bg: #181818;
+      --step-idle-text: #8e8c86;
+      --step-idle-border: #5e5c57;
+      --step-done-bg: #282828;
+      --step-done-text: #eceae4;
+      --step-done-border: #b8b6b0;
+      --step-curr-bg: #eceae4;
+      --step-curr-text: #121212;
+      --step-curr-border: #eceae4;
+    }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
@@ -223,7 +295,8 @@
       line-height: 1.6;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
-    [data-theme="eink"] * {
+    [data-theme="eink"] *,
+    [data-theme="eink-dark"] * {
       transition: none !important;
       box-shadow: none !important;
     }
@@ -237,7 +310,8 @@
       top: 0;
       z-index: 50;
     }
-    [data-theme="eink"] .navbar { border-bottom-width: 2px; }
+    [data-theme="eink"] .navbar,
+    [data-theme="eink-dark"] .navbar { border-bottom-width: 2px; }
     .nav-inner {
       max-width: 1280px;
       margin: 0 auto;
@@ -281,6 +355,7 @@
       border-radius: 999px;
       padding: 3px;
       gap: 2px;
+      flex-wrap: wrap;
     }
     .theme-btn {
       background: transparent;
@@ -310,6 +385,16 @@
       background: #111111;
       color: #fbfaf6;
     }
+    [data-theme="eink-dark"] .theme-switcher {
+      background: #181818;
+      border: 1.5px solid #eceae4;
+    }
+    [data-theme="eink-dark"] .theme-btn { color: #a8a6a0; }
+    [data-theme="eink-dark"] .theme-btn:hover { color: #eceae4; }
+    [data-theme="eink-dark"] .theme-btn.active {
+      background: #eceae4;
+      color: #121212;
+    }
 
     /* Hero Section */
     .hero {
@@ -318,7 +403,8 @@
       padding: 44px 24px 52px;
       border-bottom: 1px solid var(--hero-border);
     }
-    [data-theme="eink"] .hero { border-bottom-width: 2px; }
+    [data-theme="eink"] .hero,
+    [data-theme="eink-dark"] .hero { border-bottom-width: 2px; }
     .hero-inner {
       max-width: 1280px;
       margin: 0 auto;
@@ -335,6 +421,7 @@
       margin-bottom: 14px;
     }
     [data-theme="eink"] .pill { border-color: #111111; }
+    [data-theme="eink-dark"] .pill { border-color: #eceae4; }
     .hero-title {
       font-size: 2.1rem;
       font-weight: 700;
@@ -343,7 +430,8 @@
       letter-spacing: -0.01em;
     }
     .hero-title span { color: var(--accent-light); }
-    [data-theme="eink"] .hero-title span {
+    [data-theme="eink"] .hero-title span,
+    [data-theme="eink-dark"] .hero-title span {
       text-decoration: underline;
       text-underline-offset: 4px;
     }
@@ -366,7 +454,8 @@
       border-radius: 12px;
       padding: 18px 20px;
     }
-    [data-theme="eink"] .kpi-card {
+    [data-theme="eink"] .kpi-card,
+    [data-theme="eink-dark"] .kpi-card {
       border-width: 1.5px;
       border-radius: 8px;
     }
@@ -377,6 +466,10 @@
     [data-theme="eink"] .kpi-card.kpi-urgent {
       border: 2px solid #111111;
       background: #e6e2d6;
+    }
+    [data-theme="eink-dark"] .kpi-card.kpi-urgent {
+      border: 2px solid #eceae4;
+      background: #282828;
     }
     .kpi-top {
       display: flex;
@@ -398,6 +491,7 @@
     }
     .kpi-urgent .kpi-val { color: #fca5a5; }
     [data-theme="eink"] .kpi-urgent .kpi-val { color: #000000; }
+    [data-theme="eink-dark"] .kpi-urgent .kpi-val { color: #ffffff; }
     .kpi-sub {
       font-size: 0.8rem;
       color: var(--hero-muted);
@@ -488,6 +582,22 @@
     [data-theme="eink"] .blend-card.active .blend-hint {
       color: #fbfaf6;
     }
+    [data-theme="eink-dark"] .blend-card {
+      border-width: 1.5px;
+      border-left-width: 5px;
+      border-left-color: #eceae4 !important;
+      border-radius: 8px;
+    }
+    [data-theme="eink-dark"] .blend-card.active {
+      background: #eceae4;
+      color: #121212;
+      box-shadow: none;
+    }
+    [data-theme="eink-dark"] .blend-card.active .blend-name,
+    [data-theme="eink-dark"] .blend-card.active .blend-ratio,
+    [data-theme="eink-dark"] .blend-card.active .blend-hint {
+      color: #121212;
+    }
     .blend-top-row {
       display: flex;
       justify-content: space-between;
@@ -530,6 +640,10 @@
       background: #e6e2d6;
       border-width: 2px;
     }
+    [data-theme="eink-dark"] .active-blend-banner {
+      background: #262626;
+      border-width: 2px;
+    }
     .clear-blend-btn {
       background: var(--accent);
       color: #ffffff;
@@ -544,6 +658,10 @@
     [data-theme="eink"] .clear-blend-btn {
       background: #111111;
       color: #fbfaf6;
+    }
+    [data-theme="eink-dark"] .clear-blend-btn {
+      background: #eceae4;
+      color: #121212;
     }
 
     /* Controls */
@@ -565,7 +683,8 @@
       color: var(--text-main);
       font-family: inherit;
     }
-    [data-theme="eink"] .search-box { border-width: 1.5px; }
+    [data-theme="eink"] .search-box,
+    [data-theme="eink-dark"] .search-box { border-width: 1.5px; }
     .search-box::placeholder { color: var(--text-muted); }
     .btn {
       padding: 9px 14px;
@@ -578,13 +697,19 @@
       font-weight: 500;
       font-family: inherit;
     }
-    [data-theme="eink"] .btn { border-width: 1.5px; }
+    [data-theme="eink"] .btn,
+    [data-theme="eink-dark"] .btn { border-width: 1.5px; }
     .btn:hover { border-color: var(--text-muted); }
     .btn.active {
       background: var(--accent);
       color: #ffffff;
       border-color: var(--accent);
       font-weight: 600;
+    }
+    [data-theme="eink-dark"] .btn.active {
+      background: #eceae4;
+      color: #121212;
+      border-color: #eceae4;
     }
     .btn.btn-archived {
       border-style: dashed;
@@ -599,6 +724,11 @@
       background: #111111;
       border-color: #111111;
       color: #fbfaf6;
+    }
+    [data-theme="eink-dark"] .btn.btn-archived.active {
+      background: #eceae4;
+      border-color: #eceae4;
+      color: #121212;
     }
 
     /* =========================================
@@ -626,19 +756,22 @@
       transform: translateY(-2px);
       box-shadow: var(--shadow-hover);
     }
-    [data-theme="eink"] .bean-card {
+    [data-theme="eink"] .bean-card,
+    [data-theme="eink-dark"] .bean-card {
       border-width: 1.5px;
       border-top-width: 5px;
       border-radius: 8px;
     }
-    [data-theme="eink"] .bean-card:hover { transform: none; }
+    [data-theme="eink"] .bean-card:hover,
+    [data-theme="eink-dark"] .bean-card:hover { transform: none; }
 
     .bean-card.card-urgent {
       border-top-color: var(--urgent-top-color);
       border-color: var(--urgent-border);
       background: var(--urgent-card-bg);
     }
-    [data-theme="eink"] .bean-card.card-urgent {
+    [data-theme="eink"] .bean-card.card-urgent,
+    [data-theme="eink-dark"] .bean-card.card-urgent {
       border-width: 2px;
       border-top-width: 6px;
     }
@@ -656,7 +789,8 @@
     .bean-card.card-normal .highlight-metric { color: var(--normal-text); }
 
     .bean-card.card-later { border-top-color: var(--later-top-color); }
-    [data-theme="eink"] .bean-card.card-later { border-style: dashed; border-top-style: solid; }
+    [data-theme="eink"] .bean-card.card-later,
+    [data-theme="eink-dark"] .bean-card.card-later { border-style: dashed; border-top-style: solid; }
     .bean-card.card-later .sub-metrics {
       background: var(--later-sub-bg);
       border-color: var(--later-sub-border);
@@ -689,6 +823,10 @@
     [data-theme="eink"] .blend-ratio-tag {
       background: #e6e2d6;
       color: #111111;
+    }
+    [data-theme="eink-dark"] .blend-ratio-tag {
+      background: #282828;
+      color: #eceae4;
     }
 
     .bean-top {
@@ -789,7 +927,8 @@
       justify-content: center;
       gap: 2px;
     }
-    [data-theme="eink"] .step-pill { border-style: dashed; }
+    [data-theme="eink"] .step-pill,
+    [data-theme="eink-dark"] .step-pill { border-style: dashed; }
     .step-pill-title {
       display: flex;
       align-items: center;
@@ -863,7 +1002,8 @@
       border-radius: 8px;
       opacity: 0.96;
     }
-    [data-theme="eink"] .collapsible-body { opacity: 1; }
+    [data-theme="eink"] .collapsible-body,
+    [data-theme="eink-dark"] .collapsible-body { opacity: 1; }
 
     /* Responsive Breakpoints */
     @media (max-width: 1120px) {
@@ -892,6 +1032,7 @@
           <button class="theme-btn" data-set-theme="light" onclick="setTheme('light')">☀️ Light</button>
           <button class="theme-btn" data-set-theme="dark" onclick="setTheme('dark')">🌙 Dark</button>
           <button class="theme-btn" data-set-theme="eink" onclick="setTheme('eink')">📖 E-Ink</button>
+          <button class="theme-btn" data-set-theme="eink-dark" onclick="setTheme('eink-dark')">🌑 E-Ink Dark</button>
         </div>
       </div>
     </div>
@@ -1682,9 +1823,9 @@
   let isNewestFirst = true;
 
   // =========================================================================
-  // 3-Mode Theme Switcher (Light / Dark / E-Ink)
+  // 4-Mode Theme Switcher (Light / Dark / E-Ink / E-Ink Dark)
   // =========================================================================
-  const THEMES = ["light", "dark", "eink"];
+  const THEMES = ["light", "dark", "eink", "eink-dark"];
 
   function initTheme() {
     const params = new URLSearchParams(window.location.search);
@@ -1819,13 +1960,30 @@
     const nameLower = bean.name.toLowerCase();
     const blendLower = blendObj.title.toLowerCase();
 
-    // เงื่อนไขเฉพาะสำหรับสูตร Berry Blossom (มี 2 สูตรย่อย)
+    if (blendLower.includes("supreme")) {
+      if (nameLower.includes("porjai") || (nameLower.includes("thai") && nameLower.includes("natural"))) {
+        return "สูตร 2: Thai Natural 20%";
+      }
+      if (nameLower.includes("thai") || nameLower.includes("huai chomphu")) {
+        return "สูตร 1: Thai 60% | สูตร 2: Thai 40%";
+      }
+      if (nameLower.includes("eth")) {
+        return "Ethi Washed 30%";
+      }
+      if (nameLower.includes("brazil")) {
+        return "Brazil 10%";
+      }
+    }
+
     if (blendLower.includes("berry blossom")) {
       if (nameLower.includes("porjai") || (nameLower.includes("thai") && nameLower.includes("natural"))) {
-        return "สูตร 2: Thai Natural Porjai 50%";
+        return "สูตร 2: Thai Natural 50%";
       }
       if (nameLower.includes("eth") && (nameLower.includes("natural") || nameLower.includes("natura"))) {
-        return "สูตร 1: Ethi Natural 100% | สูตร 2: 50%";
+        return "สูตร 1: Ethi Natural 100%";
+      }
+      if (nameLower.includes("eth")) {
+        return "สูตร 2: Ethi Washed 50%";
       }
     }
 
@@ -1859,7 +2017,6 @@
       .replace(/\r\n/g, "\n")
       .replace(/^[ \t]*-[ \t]*\n+[ \t]*/gm, "- ");
 
-    // เก็บระดับย่อหน้า (indent) เพื่อแยกหัวข้อระดับบนสุดออกจากรายการย่อย
     const lines = normalized
       .split("\n")
       .map(l => ({
@@ -2033,7 +2190,6 @@
     const beans = parsedData.beans;
     const activeBlend = selectedBlendIdx !== null ? parsedData.blends[selectedBlendIdx] : null;
 
-    // แยกเมล็ดที่มีสต็อก (> 0 g), มี Forecast และเมล็ดที่หมดสต็อก (0 g -> Archived)
     const inStockBeans = beans.filter(b => extractNumber(b.current.stock) > 0);
     const forecastBeans = beans.filter(b => hasForecast(b));
     const archivedBeans = beans.filter(b => extractNumber(b.current.stock) === 0);
@@ -2044,7 +2200,6 @@
     const lowestBean = [...inStockBeans].sort((a, b) => extractNumber(a.current.stock) - extractNumber(b.current.stock))[0];
     const lowestKg = lowestBean ? (extractNumber(lowestBean.current.stock) / 1000).toLocaleString(undefined, { maximumFractionDigits: 3 }) : "0";
 
-    // อัปเดตตัวเลขกำกับบนปุ่มและหัวข้อ
     document.getElementById("inventoryEyebrow").textContent =
       `รายการสารกาแฟ • ACTIVE (${inStockBeans.length}) / ARCHIVED (${archivedBeans.length})`;
     document.getElementById("allInStockBtn").textContent = `ทั้งหมด (${inStockBeans.length})`;
@@ -2074,7 +2229,6 @@
       </div>
     `;
 
-    // Interactive Blend Cards
     document.getElementById("blendGrid").innerHTML = parsedData.blends.map((b, idx) => {
       const isSelected = selectedBlendIdx === idx;
       return `
@@ -2088,7 +2242,6 @@
       `;
     }).join("");
 
-    // Active Blend Banner
     const bannerEl = document.getElementById("activeBlendBanner");
     if (activeBlend) {
       bannerEl.classList.add("show");
